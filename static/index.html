@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exit Score</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f0e8; --paper2:#ebe5d9; --ink:#16130f; --muted:#6d6558; --rule:#d6cdbd;
+  --red:#c8361d; --amber:#d98a12; --green:#2f7d4a; --blue:#2b4fd6;
+  --card:#fbf9f4;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Inter Tight",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.logo{font:600 15px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.logo b{background:var(--ink);color:var(--paper);padding:2px 6px;margin-right:6px}
+.tag{font:13px "JetBrains Mono",monospace;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;padding:44px 0 30px;align-items:end}
+h1{font:400 clamp(44px,7vw,88px)/.95 "Instrument Serif",serif;margin:0;letter-spacing:-.01em}
+h1 i{color:var(--red)}
+.lede{color:var(--muted);font-size:18px;max-width:46ch}
+form{display:flex;gap:0;margin-top:22px;border:2px solid var(--ink);background:var(--card)}
+input[type=text]{flex:1;border:0;background:transparent;padding:16px 18px;font:500 18px "Inter Tight";outline:none;min-width:0}
+button{font:600 14px "JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;border:0;background:var(--ink);color:var(--paper);padding:0 22px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:7px 12px;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font:13px "JetBrains Mono"}
+.chip{border:1px dashed var(--muted);padding:4px 9px;cursor:pointer;background:transparent;color:var(--ink);font:13px "JetBrains Mono";text-transform:none;letter-spacing:0}
+.how{border-left:2px solid var(--ink);padding-left:18px;font-size:14px;color:var(--muted)}
+.how ol{margin:6px 0 0;padding-left:18px}.how li{margin:4px 0}
+.err{color:var(--red);font:14px "JetBrains Mono";margin-top:10px}
+/* probes */
+.probes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.probe{background:var(--card);border:1.5px solid var(--ink);display:flex;flex-direction:column;min-height:380px}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1.5px solid var(--ink)}
+.ph h3{margin:0;font:400 22px "Instrument Serif"}
+.pill{font:600 11px "JetBrains Mono";text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border:1px solid currentColor}
+.pill.running{color:var(--blue)}.pill.done{color:var(--green)}.pill.error,.pill.unverified{color:var(--red)}.pill.queued,.pill.starting{color:var(--muted)}
+.pill.running::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.screen{aspect-ratio:16/10;background:var(--paper2);border-bottom:1px solid var(--rule);display:grid;place-items:center;overflow:hidden;position:relative}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+.screen .ph0{font:12px "JetBrains Mono";color:var(--muted)}
+.screen .step{position:absolute;left:6px;bottom:6px;background:var(--ink);color:var(--paper);font:11px "JetBrains Mono";padding:2px 6px}
+.feed{flex:1;padding:8px 12px;font:12px/1.45 "JetBrains Mono";color:var(--muted);overflow:auto;max-height:150px}
+.feed div{padding:2px 0;border-bottom:1px dotted var(--rule)}
+.feed .you{color:var(--blue)}
+.ctrl{display:flex;gap:6px;padding:8px;border-top:1px solid var(--rule)}
+.ctrl input{flex:1;min-width:0;border:1px solid var(--rule);background:#fff;padding:6px 8px;font:13px "Inter Tight"}
+.ctrl a{font:12px "JetBrains Mono";color:var(--ink);align-self:center}
+/* label */
+.label{margin-top:34px;display:grid;grid-template-columns:280px 1fr;border:3px solid var(--ink);background:var(--card)}
+.gradebox{border-right:3px solid var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.gradebox .k{font:600 12px "JetBrains Mono";text-transform:uppercase;letter-spacing:.1em}
+.grade{font:400 180px/.8 "Instrument Serif";margin:14px 0 6px}
+.g-A,.g-B{color:var(--green)}.g-C{color:var(--amber)}.g-D,.g-F{color:var(--red)}
+.score{font:600 22px "JetBrains Mono"}
+.rows>div{display:grid;grid-template-columns:170px 70px 1fr;gap:16px;padding:16px 20px;border-bottom:1.5px solid var(--ink);align-items:start}
+.rows>div:last-child{border-bottom:0}
+.rows h4{margin:0;font:400 24px/1.1 "Instrument Serif"}
+.rows .n{font:600 28px "JetBrains Mono"}
+.facts{font-size:14px}
+.facts .sum{font-size:16px;font-weight:500;margin-bottom:6px}
+.facts q{display:block;font-family:"Instrument Serif";font-style:italic;font-size:18px;border-left:3px solid var(--rule);padding-left:10px;margin:8px 0;color:#3b352c}
+.meta{font:12px "JetBrains Mono";color:var(--muted)}
+.meta a{color:var(--muted)}
+.obs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.obs span{font:11px "JetBrains Mono";background:#f6dcd4;color:var(--red);padding:2px 6px}
+.gap{background:var(--red);color:#fff;padding:14px 20px;font-weight:600;border-bottom:3px solid var(--ink)}
+.gap small{display:block;font:600 11px "JetBrains Mono";letter-spacing:.1em;opacity:.85;margin-bottom:4px}
+.recorded{font:12px "JetBrains Mono";color:var(--muted);margin-top:10px}
+.hidden{display:none}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.probes{grid-template-columns:1fr 1fr}.label{grid-template-columns:1fr}.gradebox{border-right:0;border-bottom:3px solid var(--ink)}.rows>div{grid-template-columns:1fr 60px}.rows .facts{grid-column:1/-1}}
+@media (max-width:560px){.probes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo"><b>EXIT</b>Score</div><div class="tag">computer-use agents · H Agents API</div></header>
+
+  <section class="hero">
+    <div>
+      <h1>Check the exit<br><i>before</i> you buy.</h1>
+      <p class="lede">Four agents walk a company's real website the way you would: how to cancel, how to return, how to reach a human. Then they read what customers say happened.</p>
+      <form id="f">
+        <input id="target" type="text" placeholder="e.g. puregym.com" autocomplete="off" required>
+        <button id="go">Run audit</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <div class="err" id="err"></div>
+    </div>
+    <div class="how">
+      <strong style="color:var(--ink)">How it works</strong>
+      <ol>
+        <li>Agents browse the live site. Read-only: no logins, no forms.</li>
+        <li>Watch them, steer them, or stop them at any moment.</li>
+        <li>Each finding comes with the page and a verbatim quote.</li>
+        <li>Grades are computed from facts, never by the AI.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="run" class="hidden">
+    <div class="probes" id="probes"></div>
+  </section>
+
+  <section id="result" class="hidden"></section>
+</div>
+
+<script>
+const PROBES = {cancel:"Can I leave?", returns:"Can I send it back?", human:"Can I reach a human?", reviews:"What customers say"};
+const $ = s => document.querySelector(s);
+let current = null; // {id,name,results}
+
+function unq(s){return String(s??"").trim().replace(/^["'“‘]+|["'”’]+$/g,"")}
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+async function loadChips(){
+  try{
+    const r = await fetch("/api/cached"); const list = await r.json();
+    $("#chips").innerHTML = list.length ? '<span style="color:var(--muted)">Recorded runs:</span>' + list.map(c=>`<button class="chip" data-d="${esc(c.domain)}">${esc(c.name)} · ${esc(c.grade)}</button>`).join("") : "";
+    document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>showCached(b.dataset.d));
+  }catch(e){}
+}
+
+function buildCards(){
+  $("#probes").innerHTML = Object.entries(PROBES).map(([k,t])=>`
+    <div class="probe" id="p-${k}">
+      <div class="ph"><h3>${t}</h3><span class="pill queued" id="s-${k}">queued</span></div>
+      <div class="screen" id="sc-${k}"><span class="ph0">waiting for agent…</span></div>
+      <div class="feed" id="fd-${k}"></div>
+      <div class="ctrl">
+        <input id="in-${k}" placeholder="Steer this agent…">
+        <button class="ghost" onclick="steer('${k}')">Send</button>
+        <button class="ghost" onclick="stopP('${k}')" title="Stop this agent">■</button>
+      </div>
+      <div class="ctrl" id="lv-${k}" style="border-top:0;padding-top:0"></div>
+    </div>`).join("");
+  Object.keys(PROBES).forEach(k=>$("#in-"+k).addEventListener("keydown",e=>{if(e.key==="Enter")steer(k)}));
+}
+
+function setStatus(k,s){const el=$("#s-"+k); if(el){el.className="pill "+s; el.textContent=s;}}
+function addLine(k,line,you){const fd=$("#fd-"+k); if(!fd)return; const last=fd.lastElementChild; if(last && last.textContent===line) return; const d=document.createElement("div"); if(you)d.className="you"; d.textContent=line; fd.appendChild(d); fd.scrollTop=fd.scrollHeight;}
+
+async function steer(k){
+  const inp=$("#in-"+k); const text=inp.value.trim(); if(!text||!current?.id) return;
+  inp.value="";
+  const r=await fetch(`/api/audit/${current.id}/probe/${k}/message`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text})});
+  if(!r.ok) addLine(k,"(could not send: agent not running)");
+}
+async function stopP(k){ if(!current?.id) return; await fetch(`/api/audit/${current.id}/probe/${k}/stop`,{method:"POST"}); addLine(k,"You stopped this agent.",true); }
+
+$("#f").onsubmit = async e => {
+  e.preventDefault(); $("#err").textContent="";
+  const target=$("#target").value.trim(); if(!target) return;
+  $("#go").disabled=true;
+  try{
+    const r = await fetch("/api/audit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({target})});
+    const j = await r.json(); if(!r.ok) throw new Error(j.detail||"Failed to start");
+    current = {id:j.id, name:j.name, results:{}};
+    $("#result").classList.add("hidden"); $("#run").classList.remove("hidden"); buildCards();
+    const es = new EventSource(`/api/audit/${j.id}/events`);
+    es.onmessage = m => handle(JSON.parse(m.data));
+    es.addEventListener("end", ()=>{es.close(); $("#go").disabled=false;});
+    es.onerror = ()=>{ $("#go").disabled=false; };
+  }catch(err){ $("#err").textContent=err.message; $("#go").disabled=false; }
+};
+
+function handle(ev){
+  const k=ev.probe;
+  if(ev.type==="status") setStatus(k, ev.status);
+  else if(ev.type==="shot"){ const src = ev.src.startsWith("http") ? "/api/shot?u="+encodeURIComponent(ev.src) : ev.src; $("#sc-"+k).innerHTML=`<img src="${esc(src)}" alt=""><span class="step">step ${ev.step}</span>`; }
+  else if(ev.type==="log") addLine(k, ev.line, ev.user);
+  else if(ev.type==="agent_view"||ev.type==="live"){ $("#lv-"+k).innerHTML=`<a href="${esc(ev.url)}" target="_blank" rel="noopener">↗ watch live</a>`; }
+  else if(ev.type==="result"){ current.results[k]=ev.result; setStatus(k, ev.result.status); if(ev.result.error) addLine(k, "⚠ "+ev.result.error); else if(ev.result.finding) addLine(k,"✓ "+ev.result.finding.summary); }
+  else if(ev.type==="overall"){ renderLabel(current.name, current.results, ev.overall); loadChips(); }
+}
+
+function row(k, r){
+  const f=r?.finding||{};
+  const n = r?.score ?? "–";
+  let facts;
+  if(r?.status==="done"){
+    if(k==="reviews"){
+      facts = `<div class="sum">${esc(f.summary)}</div>
+        <div class="meta">${esc(f.source)} · ${f.rating??"?"}/5 · read ${f.sampled} · cancel ${f.complaints_cancel} · refund ${f.complaints_refund} · contact ${f.complaints_contact}</div>
+        ${(f.quotes||[]).slice(0,2).map(q=>`<q>${esc(unq(q))}</q>`).join("")}
+        ${f.review_url?`<div class="meta"><a href="${esc(f.review_url)}" target="_blank">source ↗</a></div>`:""}`;
+    } else {
+      facts = `<div class="sum">${esc(f.summary)}</div>
+        <div class="meta">${esc((f.route||"").replace(/_/g," "))} · ${f.clicks_from_homepage} clicks · ${f.requires_login?"login required":"no login"} ${f.evidence_url?`· <a href="${esc(f.evidence_url)}" target="_blank">evidence ↗</a>`:""}</div>
+        ${f.key_quote?`<q>${esc(unq(f.key_quote))}</q>`:""}
+        ${(f.obstacles||[]).length?`<div class="obs">${f.obstacles.map(o=>`<span>${esc(o)}</span>`).join("")}</div>`:""}`;
+    }
+    facts += `<div class="meta" style="margin-top:6px">${(r.reasons||[]).map(esc).join(" · ")}</div>`;
+  } else {
+    facts = `<div class="sum" style="color:var(--red)">Unverified</div><div class="meta">${esc(r?.error||"no result")}</div>${r?.raw?`<div class="meta">${esc(r.raw.slice(0,300))}</div>`:""}`;
+  }
+  return `<div><h4>${PROBES[k]}</h4><div class="n">${n}</div><div class="facts">${facts}</div></div>`;
+}
+
+function renderLabel(name, results, ov, recorded){
+  const g=ov.grade||"?";
+  $("#result").innerHTML = `
+    <div class="label">
+      <div class="gradebox">
+        <div><div class="k">Exit Score</div><div style="font:400 30px 'Instrument Serif'">${esc(name)}</div></div>
+        <div><div class="grade g-${g}">${g}</div><div class="score">${ov.score??"–"}/100</div>
+        ${ov.unverified?.length?`<div class="meta">Not counted: ${ov.unverified.join(", ")}</div>`:""}</div>
+        <button class="ghost" id="speak">▶ Hear the verdict</button>
+      </div>
+      <div>
+        ${(ov.gaps||[]).map(x=>`<div class="gap"><small>CLAIM VS REALITY</small>${esc(x)}</div>`).join("")}
+        <div class="rows">${Object.keys(PROBES).map(k=>row(k, results[k])).join("")}</div>
+      </div>
+    </div>
+    ${recorded?`<div class="recorded">Recorded run · ${esc(recorded)}</div>`:""}`;
+  $("#result").classList.remove("hidden");
+  $("#speak").onclick = async ()=>{
+    const b=$("#speak"); b.disabled=true; b.textContent="…";
+    try{
+      const r=await fetch("/api/speak",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,results,overall:ov})});
+      if(!r.ok) throw new Error((await r.json()).detail);
+      new Audio(URL.createObjectURL(await r.blob())).play(); b.textContent="▶ Hear the verdict";
+    }catch(e){ b.textContent="Voice unavailable"; }
+    b.disabled=false;
+  };
+  $("#result").scrollIntoView({behavior:"smooth"});
+}
+
+async function showCached(d){
+  const r=await fetch("/api/cached/"+encodeURIComponent(d)); if(!r.ok) return;
+  const j=await r.json(); current={id:null,name:j.name,results:j.results};
+  $("#run").classList.add("hidden");
+  renderLabel(j.name, j.results, j.overall, j.recorded_at+" · "+j.agent);
+}
+loadChips();
+</script>
+</body>
+</html>

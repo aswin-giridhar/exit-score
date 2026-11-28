@@ -1,0 +1,125 @@
+{
+  "domain": "puregym.com",
+  "name": "PureGym",
+  "url": "https://puregym.com",
+  "recorded_at": "2026-11-28 12:50",
+  "agent": "h/web-surfer-flash",
+  "results": {
+    "cancel": {
+      "status": "done",
+      "session_id": "bdfac059-0d7f-4e31-9ee7-a528792b8586",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/bdfac059-0d7f-4e31-9ee7-a528792b8586",
+      "agent_status": "idle",
+      "outcome": null,
+      "finding": {
+        "found": true,
+        "route": "online_self_serve",
+        "clicks_from_homepage": 5,
+        "requires_login": true,
+        "obstacles": [
+          "Online cancellation requires logging into Member's Area",
+          "Some membership types (fixed-term, buddy, corporate, frozen) cannot be cancelled online",
+          "Site suggests freezing instead of cancelling as a retention tactic",
+          "No phone number provided in help centre - email only (member.services@puregym.com)"
+        ],
+        "steps": [
+          "Navigated to https://www.puregym.com",
+          "Accepted cookie banner",
+          "Clicked 'Help & Contact' in footer",
+          "Navigated to Help Centre",
+          "Opened 'Pausing and Cancelling' category",
+          "Read 'How do I cancel my monthly membership?' article",
+          "Read 'Why can't I cancel my PureGym membership online?' article",
+          "Checked 'Membership info' section for additional details"
+        ],
+        "evidence_url": "https://www.puregym.com/help-centre/#/articles/how-do-i-cancel-my-monthly-membership----42e114da-0d16-47fa-80d2-84c27fe63f32",
+        "key_quote": "",
+        "summary": "PureGym offers online cancellation for standard monthly contract-free memberships via the Member's Area website, with no cancellation fee and a 4-working-day notice period."
+      },
+      "score": 53,
+      "reasons": [
+        "Route: online self serve (base 100)",
+        "5 clicks deep (-10)",
+        "Needs login (-5)",
+        "4 obstacle(s) (-32)"
+      ]
+    },
+    "returns": {
+      "status": "unverified",
+      "session_id": "ea65e812-b74e-428c-8b95-79794c85206d",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/ea65e812-b74e-428c-8b95-79794c85206d",
+      "raw": "{'found': True, 'route': 'online_self_serve', 'steps': [\"1. Navigated to puregym.com, accepted cookie banner\\n2. Scrolled to footer, expanded 'Help & Support' and 'Serious Stuff' sections (no direct returns link found)\\n3. Clicked 'Help & Contact' \u2192 Help Centre, searched 'returns and refunds'\\n4. Read 'What is the Money Back Guarantee?' article (14-day refund, Facebook/email contact)\\n5. Checked Terms & Conditions for full policy details (cooling-off period, refund method, no restocking fees)\"], 'summary': \"PureGym's returns/refunds policy (membership-based, not retail): 14-day cooling-off period; no return postage or restocking fees apply (no physical products); refunds started via email to member.services@puregym.com or Facebook message.\", 'key_quote': \"'You are entitled to cancel your membership and receive a full refund of any fees paid if you let us know no later than 14 days after the date when this contract came into existence... If you change your mind, contact member.services@puregym.com to let us know... We do not charge a fee for the refund.'\", 'obstacles': None, 'evidence_url': 'https://www.puregym.com/terms-and-conditions/', 'requires_login': False, 'clicks_from_homepage': 4}",
+      "error": "Agent answer did not match the schema"
+    },
+    "human": {
+      "status": "done",
+      "session_id": "36c39abe-fbf7-4de6-96b0-8a729e9d9bd9",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/36c39abe-fbf7-4de6-96b0-8a729e9d9bd9",
+      "agent_status": "idle",
+      "outcome": null,
+      "finding": {
+        "found": true,
+        "route": "online_self_serve",
+        "clicks_from_homepage": 3,
+        "requires_login": false,
+        "obstacles": [
+          "No phone number listed on PureGym's own website (third-party sources list 0344 477 0005, but it's not on the site)",
+          "Email address is hidden behind Cloudflare obfuscation (not displayed as plain text)",
+          "No live chat widget on the website; only Facebook Messenger is offered as a chat option",
+          "Help Centre and Help & Contact links return HTTP 500 errors when navigated to directly"
+        ],
+        "steps": [
+          "Navigated to https://www.puregym.com (homepage)",
+          "Accepted cookie banner (1 click)",
+          "Scrolled to footer and clicked 'Help & Contact' (link returned 500 error)",
+          "Navigated to https://www.puregym.com/contact/ (2nd click from homepage)",
+          "Read Contact Us page: found Facebook Messenger and Email buttons only",
+          "Fetched page HTML to decode the Cloudflare-protected email link",
+          "Web searched for phone number to confirm options"
+        ],
+        "evidence_url": "https://www.puregym.com/contact/",
+        "key_quote": "\"If you can't find what you're looking for in the Help Centre or have an issue updating your membership in the Members Area, you can get in touch with us via social where we will aim to respond as quickly as possible. Alternatively you can email if you prefer.\"",
+        "summary": "PureGym offers no phone number or live chat on their website. The fastest way to reach a human is via Facebook Messenger (real-time chat, linked from their Contact Us page), followed by email (member.services@puregym.com, accessible via the Email button). A third-party-listed phone number (0344 477 0005) exists but is not published on their site."
+      },
+      "score": 68,
+      "reasons": [
+        "Route: online self serve (base 100)",
+        "4 obstacle(s) (-32)"
+      ]
+    },
+    "reviews": {
+      "status": "done",
+      "session_id": "d434178d-2d8a-426d-9e70-5adc7cb019a0",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/d434178d-2d8a-426d-9e70-5adc7cb019a0",
+      "agent_status": "idle",
+      "outcome": null,
+      "finding": {
+        "source": "Trustpilot",
+        "rating": 4.0,
+        "review_count": 68015,
+        "sampled": 20,
+        "complaints_cancel": 0,
+        "complaints_refund": 0,
+        "complaints_contact": 1,
+        "quotes": [
+          "7 weeks and still no resolution to my complaint"
+        ],
+        "review_url": "",
+        "summary": "Of the 20 most recent reviews, 0 complained about cancelling, 0 about returns/refunds, and 1 (Drew Nzama, 2 stars) about not reaching support \u2014 7 weeks without a response to a complaint."
+      },
+      "score": 85,
+      "reasons": [
+        "Rated 4.0/5",
+        "1/20 recent reviews complain about exiting/support"
+      ]
+    }
+  },
+  "overall": {
+    "score": 66,
+    "grade": "C",
+    "unverified": [
+      "returns"
+    ],
+    "gaps": []
+  }
+}

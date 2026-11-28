@@ -1,0 +1,38 @@
+# Exit Score: check the exit before you buy
+
+Customer-service pain is predictable at the moment of purchase. Exit Score sends four
+H computer-use agents (H Agents API) to a company's **real website** before you sign up:
+
+| Agent | Question |
+|---|---|
+| Can I leave? | How do I cancel, and what stands in the way? |
+| Can I send it back? | What is the real returns/refund policy? |
+| Can I reach a human? | What is the fastest route to a person? |
+| What customers say | What do recent Trustpilot reviews say about exiting and support? |
+
+Each agent answers in a typed schema (route, clicks, login, obstacles, a verbatim quote and the
+evidence URL). **The grade is computed in code from those facts, never by the AI**, and every point
+lost is shown with its reason. When the site makes something look easy but reviews say otherwise,
+a **Claim vs reality** warning is raised. You can watch every agent live, steer it with a message,
+or stop it. ElevenLabs reads the verdict aloud.
+
+Agents are read-only: no logins, no forms, no purchases.
+
+## Run
+
+```powershell
+uv venv .venv
+uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+copy .env.example .env   # then add HAI_API_KEY and ELEVENLABS_API_KEY
+.venv\Scripts\python -m uvicorn app:app --port 8000
+```
+
+Open http://127.0.0.1:8000 and enter a site such as `netflix.com`.
+Recorded runs in `cache/` load instantly from the chips under the search box.
+
+## Layout
+
+- `exitscore/probes.py`: agent tasks, guardrails and answer schemas
+- `exitscore/scoring.py`: deterministic, explainable scoring
+- `app.py`: FastAPI server: runs the agents in parallel, streams events (SSE), proxies screenshots, voice
+- `static/index.html`: the UI
