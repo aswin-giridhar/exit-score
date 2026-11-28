@@ -8,6 +8,7 @@ can be tuned in one place.
 """
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Optional, Tuple
 
 ROUTE_BASE = {
@@ -67,22 +68,46 @@ def effective_route(probe: str, f: Dict[str, Any]) -> str:
             return "online_form" if channels == ["online_form"] else "online_self_serve"
         channels = [c for c in channels if c not in ONLINE]  # the agent said it can't be done online
     if not channels:
-        return "not_found" if probe == "human" or not f.get("found") else "email"
+        return "unclear"  # found something, but no usable channel reported: never invent one
     return max(channels, key=lambda c: table.get(c, 0))
 
 
-def score_exit(probe: str, f: Dict[str, Any]) -> Tuple[int, List[str]]:
-    """Score a cancel/returns/human finding 0-100, with reasons."""
+NON_OBSTACLE = re.compile(r"^\s*(none|n/?a|no obstacles?|nothing)\b", re.I)
+LOGIN_WORDS = re.compile(r"\b(log ?in|logged|sign ?in|signed in|sign-in|log-in)\b", re.I)
+
+
+def real_obstacles(f: Dict[str, Any]) -> List[str]:
+    """Drop 'None — policy is clear' style entries, and login complaints already charged via requires_login."""
+    out = []
+    for o in f.get("obstacles") or []:
+        if not isinstance(o, str) or not o.strip() or NON_OBSTACLE.match(o):
+            continue
+        if f.get("requires_login") and LOGIN_WORDS.search(o):
+            continue
+        out.append(o)
+    return out
+
+
+def score_exit(probe: str, f: Dict[str, Any]) -> Tuple[Optional[int], List[str]]:
+    """Score a cancel/returns/human finding 0-100, with reasons. None = not applicable."""
     reasons: List[str] = []
+    if f.get("not_applicable"):
+        return None, ["Not applicable to this company"]
     route = effective_route(probe, f)
     f["route"] = route  # shown in the UI; derived, not claimed
     if route == "not_found":
         return 0, ["Agent could not find any route"]
+    if route == "unclear":
+        return 30, ["Found, but no clear channel reported (base 30)"]
     table = ROUTE_BASE_HUMAN if probe == "human" else ROUTE_BASE
     score = table.get(route, 0)
     reasons.append(f"Route: {route.replace('_', ' ')} (base {score})")
 
-    clicks = int(f.get("clicks_from_homepage") or 0)
+    if probe == "returns" and f.get("refund_available") is False:
+        score = min(score, 30)
+        reasons.append("Policy: no refunds (capped at 30)")
+
+    clicks = max(0, int(f.get("clicks_from_homepage") or 0))
     extra = max(0, clicks - FREE_CLICKS)
     if extra:
         pen = min(CLICK_PENALTY_MAX, extra * CLICK_PENALTY)
@@ -94,7 +119,7 @@ def score_exit(probe: str, f: Dict[str, Any]) -> Tuple[int, List[str]]:
         score -= pen
         reasons.append(f"Needs login (-{pen})")
 
-    obstacles = [o for o in (f.get("obstacles") or []) if o and o.strip()]
+    obstacles = real_obstacles(f)
     if obstacles:
         pen = min(OBSTACLE_PENALTY_MAX, len(obstacles) * OBSTACLE_PENALTY)
         score -= pen
@@ -107,6 +132,9 @@ def score_reviews(f: Dict[str, Any]) -> Tuple[Optional[int], List[str]]:
     sampled = int(f.get("sampled") or 0)
     if sampled <= 0:
         return None, ["No reviews could be read"]
+    if f.get("rating") is None:
+        # A profile with no rating is usually the wrong (empty) page; 0 complaints there means nothing.
+        return None, ["No star rating found: likely the wrong Trustpilot page, not counted"]
     c, r, h = (int(f.get(k) or 0) for k in ("complaints_cancel", "complaints_refund", "complaints_contact"))
     # One review can complain about several things, so the sum can exceed `sampled`; cap the rate.
     rate = min(1.0, (c + r + h) / sampled)
@@ -168,4 +196,9 @@ def overall(results: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
     gaps = find_gaps(results)
     if score is not None and gaps:
         score = max(0, score - 10 * len(gaps))  # contradictions cost trust
-    return {"score": score, "grade": grade(score), "unverified": missing, "gaps": gaps}
+    g = grade(score)
+    # Without the cancel probe (the heaviest question) we do not hand out a letter grade.
+    provisional = (results.get("cancel") or {}).get("status") != "done"
+    if provisional:
+        g = "?"
+    return {"score": score, "grade": g, "unverified": missing, "gaps": gaps, "provisional": provisional}

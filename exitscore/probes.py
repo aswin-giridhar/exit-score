@@ -58,7 +58,15 @@ class ExitFinding(BaseModel):
             "social_media, email, phone, post, in_person."
         ),
     )
-    clicks_from_homepage: int = Field(description="Clicks/pages from the homepage to the page that explains or starts it.")
+    not_applicable: bool = Field(
+        default=False,
+        description="True only if this question does not apply to this company at all (e.g. returns for a pure streaming subscription with nothing to send back).",
+    )
+    refund_available: Optional[bool] = Field(
+        default=None,
+        description="Returns/refunds only: does the customer actually get money back in normal cases? false if the policy says payments are non-refundable. null if not relevant.",
+    )
+    clicks_from_homepage: int = Field(description="Fewest clicks/pages from the homepage to the page that explains or starts it (the shortest path, not your exploration).")
     requires_login: bool = Field(description="True if the customer must be logged in to do it.")
     obstacles: List[str] = Field(default_factory=list, description="Friction or dark patterns seen: hidden links, retention offers, phone-only, fees, notice periods, forced chatbot, etc.")
     steps: List[str] = Field(default_factory=list, description="The path you took, one short line per step.")
@@ -145,8 +153,10 @@ PROBES = {
         "icon": "star",
         "schema": ReviewFinding,
         "task": (
-            "Go to https://uk.trustpilot.com/review/{domain} (if that page does not exist, search Trustpilot "
-            "for {name}). Read the most recent 20 reviews (sort by most recent if possible). Count how many "
+            "Search Trustpilot (https://uk.trustpilot.com/search?query={name}) for {name} and open the company "
+            "profile with the MOST reviews; big brands often have several (e.g. a .co.uk and a .com page) and the "
+            "busiest one is the real one. Report that page as review_url, with its star rating and review count. "
+            "Read the most recent 20 reviews (sort by most recent if possible). Count how many "
             "complain about cancelling, about returns/refunds, and about reaching support, and copy up to 3 "
             "short verbatim quotes about those topics."
         ),

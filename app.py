@@ -164,6 +164,7 @@ def run_probe(audit: Audit, key: str) -> None:
     audit.emit({"type": "status", "probe": key, "status": "starting"})
     result: Dict[str, Any] = {"status": "running"}
     audit.results[key] = result
+    handle = None
     try:
         from hai_agents.polling import AnswerValidationError
 
@@ -204,14 +205,8 @@ def run_probe(audit: Audit, key: str) -> None:
             res = handle.wait_for_completion(timeout_seconds=60)
         except AnswerValidationError as exc:
             result.update(status="unverified", raw=str(exc.raw)[:2000], error="Agent answer did not match the schema")
-            audit.emit({"type": "result", "probe": key, "result": result})
             return
 
-        # Sessions settle as "idle" and would keep holding one of our parallel slots: release it.
-        try:
-            handle.cancel()
-        except Exception:
-            pass
         result["agent_status"] = str(res.status)
         result["outcome"] = res.outcome
         ans = res.answer
@@ -222,7 +217,8 @@ def run_probe(audit: Audit, key: str) -> None:
                 result["score"], result["reasons"] = score_reviews(finding)
             else:
                 result["score"], result["reasons"] = score_exit(key, finding)
-            result["status"] = "done" if result["score"] is not None else "unverified"
+            not_applicable = bool(finding.get("not_applicable"))
+            result["status"] = "done" if (result["score"] is not None or not_applicable) else "unverified"
         else:
             # Not a validated answer: show what we got, never pretend it is a zero.
             result.update(status="unverified", raw=str(ans)[:2000], error=res.error or "No structured answer")
@@ -231,6 +227,13 @@ def run_probe(audit: Audit, key: str) -> None:
     except Exception as exc:
         result.update(status="error", error=f"{type(exc).__name__}: {exc}"[:500])
     finally:
+        # Sessions settle as "idle" and keep holding one of our few parallel slots: always release,
+        # whatever path we left by (success, schema mismatch, stream error).
+        if handle is not None:
+            try:
+                handle.cancel()
+            except Exception:
+                pass
         audit.emit({"type": "result", "probe": key, "result": result})
 
 
@@ -261,7 +264,9 @@ def run_audit(audit: Audit) -> None:
         "results": audit.results,
         "overall": summary,
     }
-    if any(r.get("status") == "done" for r in audit.results.values()):
+    # Only a complete run may replace a recorded one: a flaky live run must not overwrite a good demo.
+    done = [r.get("status") == "done" for r in audit.results.values()]
+    if all(done) or (any(done) and not prev_path.exists()):
         inside(CACHE, f"{audit.domain}.json").write_text(json.dumps(record, indent=2, default=str), encoding="utf-8")
     audit.log.close()
 

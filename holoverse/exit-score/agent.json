@@ -38,8 +38,27 @@
             "title": "Channels",
             "type": "array"
           },
+          "not_applicable": {
+            "default": false,
+            "description": "True only if this question does not apply to this company at all (e.g. returns for a pure streaming subscription with nothing to send back).",
+            "title": "Not Applicable",
+            "type": "boolean"
+          },
+          "refund_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Returns/refunds only: does the customer actually get money back in normal cases? false if the policy says payments are non-refundable. null if not relevant.",
+            "title": "Refund Available"
+          },
           "clicks_from_homepage": {
-            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "description": "Fewest clicks/pages from the homepage to the page that explains or starts it (the shortest path, not your exploration).",
             "title": "Clicks From Homepage",
             "type": "integer"
           },
@@ -126,8 +145,27 @@
             "title": "Channels",
             "type": "array"
           },
+          "not_applicable": {
+            "default": false,
+            "description": "True only if this question does not apply to this company at all (e.g. returns for a pure streaming subscription with nothing to send back).",
+            "title": "Not Applicable",
+            "type": "boolean"
+          },
+          "refund_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Returns/refunds only: does the customer actually get money back in normal cases? false if the policy says payments are non-refundable. null if not relevant.",
+            "title": "Refund Available"
+          },
           "clicks_from_homepage": {
-            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "description": "Fewest clicks/pages from the homepage to the page that explains or starts it (the shortest path, not your exploration).",
             "title": "Clicks From Homepage",
             "type": "integer"
           },
@@ -214,8 +252,27 @@
             "title": "Channels",
             "type": "array"
           },
+          "not_applicable": {
+            "default": false,
+            "description": "True only if this question does not apply to this company at all (e.g. returns for a pure streaming subscription with nothing to send back).",
+            "title": "Not Applicable",
+            "type": "boolean"
+          },
+          "refund_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Returns/refunds only: does the customer actually get money back in normal cases? false if the policy says payments are non-refundable. null if not relevant.",
+            "title": "Refund Available"
+          },
           "clicks_from_homepage": {
-            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "description": "Fewest clicks/pages from the homepage to the page that explains or starts it (the shortest path, not your exploration).",
             "title": "Clicks From Homepage",
             "type": "integer"
           },
@@ -280,7 +337,7 @@
         "h/answering",
         "h/planning"
       ],
-      "instructions": "You are one of four Exit Score researchers. Your brief names a company and its website.\n\nYour job: Go to https://uk.trustpilot.com/review/<company domain> (if that page does not exist, search Trustpilot for the company). Read the most recent 20 reviews (sort by most recent if possible). Count how many complain about cancelling, about returns/refunds, and about reaching support, and copy up to 3 short verbatim quotes about those topics.\n\nRules: Do NOT log in, create an account, enter personal data, start a purchase, submit any form, or start a live chat. Read-only research. Accept/close cookie banners. If the site blocks you, say so in obstacles and answer with what you could see. Count every click or page you needed from the homepage.\n\nReport facts only, exactly in the answer format. Quote the page verbatim in key_quote and give its URL. Do not grade the company.",
+      "instructions": "You are one of four Exit Score researchers. Your brief names a company and its website.\n\nYour job: Search Trustpilot (https://uk.trustpilot.com/search?query=the company) for the company and open the company profile with the MOST reviews; big brands often have several (e.g. a .co.uk and a .com page) and the busiest one is the real one. Report that page as review_url, with its star rating and review count. Read the most recent 20 reviews (sort by most recent if possible). Count how many complain about cancelling, about returns/refunds, and about reaching support, and copy up to 3 short verbatim quotes about those topics.\n\nRules: Do NOT log in, create an account, enter personal data, start a purchase, submit any form, or start a live chat. Read-only research. Accept/close cookie banners. If the site blocks you, say so in obstacles and answer with what you could see. Count every click or page you needed from the homepage.\n\nReport facts only, exactly in the answer format. Quote the page verbatim in key_quote and give its URL. Do not grade the company.",
       "answer_format": {
         "description": "Answer schema for the reviews probe.",
         "properties": {
@@ -397,8 +454,27 @@
             "title": "Channels",
             "type": "array"
           },
+          "not_applicable": {
+            "default": false,
+            "description": "True only if this question does not apply to this company at all (e.g. returns for a pure streaming subscription with nothing to send back).",
+            "title": "Not Applicable",
+            "type": "boolean"
+          },
+          "refund_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Returns/refunds only: does the customer actually get money back in normal cases? false if the policy says payments are non-refundable. null if not relevant.",
+            "title": "Refund Available"
+          },
           "clicks_from_homepage": {
-            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "description": "Fewest clicks/pages from the homepage to the page that explains or starts it (the shortest path, not your exploration).",
             "title": "Clicks From Homepage",
             "type": "integer"
           },
@@ -472,8 +548,27 @@
             "title": "Channels",
             "type": "array"
           },
+          "not_applicable": {
+            "default": false,
+            "description": "True only if this question does not apply to this company at all (e.g. returns for a pure streaming subscription with nothing to send back).",
+            "title": "Not Applicable",
+            "type": "boolean"
+          },
+          "refund_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Returns/refunds only: does the customer actually get money back in normal cases? false if the policy says payments are non-refundable. null if not relevant.",
+            "title": "Refund Available"
+          },
           "clicks_from_homepage": {
-            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "description": "Fewest clicks/pages from the homepage to the page that explains or starts it (the shortest path, not your exploration).",
             "title": "Clicks From Homepage",
             "type": "integer"
           },
@@ -547,8 +642,27 @@
             "title": "Channels",
             "type": "array"
           },
+          "not_applicable": {
+            "default": false,
+            "description": "True only if this question does not apply to this company at all (e.g. returns for a pure streaming subscription with nothing to send back).",
+            "title": "Not Applicable",
+            "type": "boolean"
+          },
+          "refund_available": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Returns/refunds only: does the customer actually get money back in normal cases? false if the policy says payments are non-refundable. null if not relevant.",
+            "title": "Refund Available"
+          },
           "clicks_from_homepage": {
-            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "description": "Fewest clicks/pages from the homepage to the page that explains or starts it (the shortest path, not your exploration).",
             "title": "Clicks From Homepage",
             "type": "integer"
           },

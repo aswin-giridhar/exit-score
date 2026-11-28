@@ -213,7 +213,7 @@ function renderLabel(name, results, ov, recorded){
       <div class="gradebox">
         <div><div class="k">Exit Score</div><div style="font:400 30px 'Instrument Serif'">${esc(name)}</div></div>
         <div><div class="grade g-${g}">${g}</div><div class="score">${ov.score??"–"}/100</div>
-        ${ov.unverified?.length?`<div class="meta">Not counted: ${ov.unverified.join(", ")}</div>`:""}${ov.previous&&ov.previous.grade?`<div class="meta" style="margin-top:6px">${ov.previous.grade===g?"Unchanged":"Was "+esc(ov.previous.grade)+" ("+esc(ov.previous.score)+")"} since last audit · ${esc(ov.previous.recorded_at)}</div>`:""}</div>
+        ${ov.provisional?`<div class="meta" style="color:var(--red)">Provisional: the cancel check did not complete</div>`:""}${ov.unverified?.length?`<div class="meta">Not counted: ${ov.unverified.join(", ")}</div>`:""}${ov.previous&&ov.previous.grade?`<div class="meta" style="margin-top:6px">${ov.previous.grade===g?"Unchanged":"Was "+esc(ov.previous.grade)+" ("+esc(ov.previous.score)+")"} since last audit · ${esc(ov.previous.recorded_at)}</div>`:""}</div>
         <button class="ghost" id="speak">▶ Hear the verdict</button>
       </div>
       <div>
