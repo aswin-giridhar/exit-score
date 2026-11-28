@@ -299,6 +299,64 @@ def start_audit(body: AuditIn):
     return {"id": audit.id, "name": audit.name, "domain": domain, "probes": {k: v["title"] for k, v in PROBES.items()}}
 
 
+# ----------------------------------------------------------------------------- Watch (H Schedules)
+# A weekly H schedule re-runs the Exit Score agent (the same inline spec we publish on HoloVerse:
+# manager + 4 browser subagents) so a company, or a customer before renewal, sees exits change.
+
+WATCH_PREFIX = "exit-score-watch-"
+WATCH_CRON = os.getenv("EXITSCORE_WATCH_CRON", "0 9 * * 1")  # Mondays 09:00
+WATCH_TZ = "Europe/London"
+
+
+class WatchIn(BaseModel):
+    target: str
+    name: Optional[str] = None
+
+
+def _schedule_dict(s: Any) -> Dict[str, Any]:
+    d = s.model_dump(mode="json") if hasattr(s, "model_dump") else dict(s)
+    return {k: d.get(k) for k in ("id", "name", "description", "status", "next_run_at", "timing") if k in d}
+
+
+@app.post("/api/watch")
+def watch(body: WatchIn):
+    url, name, domain = normalise(body.target)
+    name = (body.name or name).strip()
+    from hai_agents.types.cron_timing import CronTiming
+    from hai_agents.types.session_request import SessionRequest
+
+    from holoverse.build_agent import manager
+
+    s = client().schedules.create_schedule(
+        name=f"{WATCH_PREFIX}{domain.replace('.', '-')}"[:60],
+        description=f"Weekly Exit Score audit of {name} ({domain})",
+        timing=CronTiming(expression=WATCH_CRON, timezone=WATCH_TZ),
+        session_request=SessionRequest(
+            agent=manager(),
+            messages=f"Run an Exit Score audit for {name} ({url}).",
+            max_steps=60,
+            max_time_s=900,
+        ),
+    )
+    return _schedule_dict(s)
+
+
+@app.get("/api/watches")
+def watches():
+    page = client().schedules.list_schedules()
+    items = getattr(page, "items", None) or getattr(page, "data", None) or []
+    return [_schedule_dict(s) for s in items if str(getattr(s, "name", "")).startswith(WATCH_PREFIX)]
+
+
+@app.delete("/api/watch/{sid}")
+def unwatch(sid: str):
+    s = client().schedules.get_schedule(sid)
+    if not str(getattr(s, "name", "")).startswith(WATCH_PREFIX):
+        raise HTTPException(400, "Not an Exit Score watch")
+    client().schedules.delete_schedule(sid)
+    return {"ok": True}
+
+
 @app.get("/api/audit/{aid}/events")
 def events(aid: str):
     audit = AUDITS.get(aid)

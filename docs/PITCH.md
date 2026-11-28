@@ -42,6 +42,8 @@ route, and check it all against what customers say.
 >
 > Exit Score has two customers. Shoppers use it to choose. Companies use it on themselves, to find the
 > friction in their own exits before their customers, and from 2027 the UK's new subscription rules, do.
+> One click on **Watch weekly** turns an audit into an H schedule that re-runs the whole agent team every
+> Monday, so you see the moment an exit gets harder.
 >
 > Exit Score: check the exit before you buy.
 
@@ -66,6 +68,8 @@ not see retention screens inside an account. If asked, say so plainly.
 4. Don't wait for it to finish (about 4 minutes). Click the **Virgin Media** chip (recorded run, labelled with
    its time) and walk through it: "cannot cancel online", the phone number it found, the review counts.
 5. Click **▶ Hear the verdict** (ElevenLabs, about 20s).
+5b. Click **⏰ Watch weekly**: "that's now an H schedule, every Monday." Then click **stop**, so it doesn't keep
+   running on the account after the demo.
 6. If the PureGym run has finished, scroll to its label. If not: "it's still working, and the agents take as
    long as a careful customer would."
 
@@ -75,7 +79,9 @@ not see retention screens inside an account. If asked, say so plainly.
 
 - **"Does it see the real cancel flow?"** No, and we chose that: no logins, no forms, read-only. It measures what
   a company shows a customer *before* they buy, which is the decision point and what the DMCC subscription rules
-  regulate (expected Jan 2027, not yet formally confirmed). A logged-in mode on the user's own desktop is the next step.
+  regulate (expected Jan 2027, not yet formally confirmed). The next step is a logged-in mode using H's desktop agent on
+  the user's own machine, so it can walk the real cancel flow inside their account; we left it out today because it
+  needs real credentials.
 - **"Couldn't a search engine do this?"** It can find a policy page; it can't tell you that Virgin Media's phone
   number only appears deep in the help pages, or that PureGym's help centre has no contact details at all. That is
   discoverability, and you only get it by navigating.

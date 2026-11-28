@@ -166,7 +166,7 @@ $("#f").onsubmit = async e => {
   try{
     const r = await fetch("/api/audit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({target})});
     const j = await r.json(); if(!r.ok) throw new Error(j.detail||"Failed to start");
-    current = {id:j.id, name:j.name, results:{}};
+    current = {id:j.id, name:j.name, domain:j.domain, results:{}};
     $("#result").classList.add("hidden"); $("#run").classList.remove("hidden"); buildCards(); startBootClock();
     const es = new EventSource(`/api/audit/${j.id}/events`);
     es.onmessage = m => handle(JSON.parse(m.data));
@@ -216,7 +216,7 @@ function renderLabel(name, results, ov, recorded){
         <div><div class="k">Exit Score</div><div style="font:400 30px 'Instrument Serif'">${esc(name)}</div></div>
         <div><div class="grade g-${g}">${g}</div><div class="score">${ov.score??"–"}/100</div>
         ${ov.provisional?`<div class="meta" style="color:var(--red)">Provisional: the cancel check did not complete</div>`:""}${ov.unverified?.length?`<div class="meta">Not counted: ${ov.unverified.join(", ")}</div>`:""}${ov.previous&&ov.previous.grade?`<div class="meta" style="margin-top:6px">${ov.previous.grade===g?"Unchanged":"Was "+esc(ov.previous.grade)+" ("+esc(ov.previous.score)+")"} since last audit · ${esc(ov.previous.recorded_at)}</div>`:""}</div>
-        <button class="ghost" id="speak">▶ Hear the verdict</button>
+        <div style="display:flex;flex-direction:column;gap:8px"><button class="ghost" id="speak">▶ Hear the verdict</button><button class="ghost" id="watch">⏰ Watch weekly</button><div class="meta" id="watchmsg"></div></div>
       </div>
       <div>
         ${(ov.gaps||[]).map(x=>`<div class="gap"><small>CLAIM VS REALITY</small>${esc(x)}</div>`).join("")}
@@ -234,12 +234,22 @@ function renderLabel(name, results, ov, recorded){
     }catch(e){ b.textContent="Voice unavailable"; }
     b.disabled=false;
   };
+  $("#watch").onclick = async ()=>{
+    const b=$("#watch"); b.disabled=true; b.textContent="…";
+    try{
+      const r=await fetch("/api/watch",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({target:current.domain,name})});
+      const j=await r.json(); if(!r.ok) throw new Error(j.detail||"failed");
+      b.textContent="✓ Watching";
+      $("#watchmsg").innerHTML=`H schedule: Mondays 09:00 London · <a href="#" id="unwatch">stop</a>`;
+      $("#unwatch").onclick=async e=>{e.preventDefault(); await fetch("/api/watch/"+encodeURIComponent(j.id),{method:"DELETE"}); b.textContent="⏰ Watch weekly"; b.disabled=false; $("#watchmsg").textContent="Stopped.";};
+    }catch(e){ b.textContent="Watch unavailable"; b.disabled=false; $("#watchmsg").textContent=e.message; }
+  };
   $("#result").scrollIntoView({behavior:"smooth"});
 }
 
 async function showCached(d){
   const r=await fetch("/api/cached/"+encodeURIComponent(d)); if(!r.ok) return;
-  const j=await r.json(); current={id:null,name:j.name,results:j.results};
+  const j=await r.json(); current={id:null,name:j.name,domain:j.domain,results:j.results};
   $("#run").classList.add("hidden");
   renderLabel(j.name, j.results, j.overall, j.recorded_at+" · "+j.agent);
 }

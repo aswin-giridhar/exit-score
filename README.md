@@ -13,7 +13,7 @@ H computer-use agents (H Agents API) to a company's **real website** before you 
 Each agent answers in a typed schema (route, clicks, login, obstacles, a verbatim quote and the
 evidence URL). **The grade is computed in code from those facts, never by the AI**, and every point
 lost is shown with its reason. When the site makes something look easy but reviews say otherwise,
-a **Claim vs reality** warning is raised. You can watch every agent live, steer it with a message,
+a **Claim vs reality** warning is raised. **Watch weekly** turns any audit into an H schedule that re-runs the whole agent team every Monday. You can watch every agent live, steer it with a message,
 or stop it. ElevenLabs reads the verdict aloud.
 
 Agents are read-only: no logins, no forms, no purchases.
