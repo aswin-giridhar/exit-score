@@ -118,6 +118,8 @@ let current = null; // {id,name,results}
 
 function unq(s){return String(s??"").trim().replace(/^["'“‘]+|["'”’]+$/g,"")}
 function safeUrl(u){try{const x=new URL(u);return (x.protocol==="https:"||x.protocol==="http:")?x.href:""}catch(e){return ""}}
+// Same rule as scoring.real_obstacles: "None — policy is clear" is not an obstacle.
+function realObs(f){return (f.obstacles||[]).filter(o=>o&&!/^\s*(none|n\/?a|no obstacles?|nothing)\b/i.test(o));}
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 async function loadChips(){
@@ -197,7 +199,7 @@ function row(k, r){
       facts = `<div class="sum">${esc(f.summary)}</div>
         <div class="meta">${esc((f.route||"").replace(/_/g," "))} · ${f.clicks_from_homepage} clicks · ${f.requires_login?"login required":"no login"} ${safeUrl(f.evidence_url)?`· <a href="${esc(safeUrl(f.evidence_url))}" target="_blank" rel="noopener">evidence ↗</a>`:""}</div>
         ${f.key_quote?`<q>${esc(unq(f.key_quote))}</q>`:""}
-        ${(f.obstacles||[]).length?`<div class="obs">${f.obstacles.map(o=>`<span>${esc(o)}</span>`).join("")}</div>`:""}`;
+        ${realObs(f).length?`<div class="obs">${realObs(f).map(o=>`<span>${esc(o)}</span>`).join("")}</div>`:""}`;
     }
     facts += `<div class="meta" style="margin-top:6px">${(r.reasons||[]).map(esc).join(" · ")}</div>`;
   } else {
