@@ -34,7 +34,7 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--in
 .how ol{margin:6px 0 0;padding-left:18px}.how li{margin:4px 0}
 .err{color:var(--red);font:14px "JetBrains Mono";margin-top:10px}
 /* probes */
-.probes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.probes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
 .probe{background:var(--card);border:1.5px solid var(--ink);display:flex;flex-direction:column;min-height:380px}
 .ph{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1.5px solid var(--ink)}
 .ph h3{margin:0;font:400 22px "Instrument Serif"}
@@ -128,11 +128,13 @@ async function loadChips(){
   }catch(e){}
 }
 
+let bootTimer=null;
+function startBootClock(){const t0=Date.now(); clearInterval(bootTimer); bootTimer=setInterval(()=>{const els=document.querySelectorAll("[data-boot] .el"); if(!els.length){clearInterval(bootTimer);return;} els.forEach(e=>e.textContent=Math.round((Date.now()-t0)/1000));},1000);}
 function buildCards(){
   $("#probes").innerHTML = Object.entries(PROBES).map(([k,t])=>`
     <div class="probe" id="p-${k}">
       <div class="ph"><h3>${t}</h3><span class="pill queued" id="s-${k}">queued</span></div>
-      <div class="screen" id="sc-${k}"><span class="ph0">waiting for agent…</span></div>
+      <div class="screen" id="sc-${k}"><span class="ph0" data-boot="1">starting a cloud browser… <b class="el">0</b>s</span></div>
       <div class="feed" id="fd-${k}"></div>
       <div class="ctrl">
         <input id="in-${k}" placeholder="Steer this agent…">
@@ -163,7 +165,7 @@ $("#f").onsubmit = async e => {
     const r = await fetch("/api/audit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({target})});
     const j = await r.json(); if(!r.ok) throw new Error(j.detail||"Failed to start");
     current = {id:j.id, name:j.name, results:{}};
-    $("#result").classList.add("hidden"); $("#run").classList.remove("hidden"); buildCards();
+    $("#result").classList.add("hidden"); $("#run").classList.remove("hidden"); buildCards(); startBootClock();
     const es = new EventSource(`/api/audit/${j.id}/events`);
     es.onmessage = m => handle(JSON.parse(m.data));
     es.addEventListener("end", ()=>{es.close(); $("#go").disabled=false;});
@@ -211,7 +213,7 @@ function renderLabel(name, results, ov, recorded){
       <div class="gradebox">
         <div><div class="k">Exit Score</div><div style="font:400 30px 'Instrument Serif'">${esc(name)}</div></div>
         <div><div class="grade g-${g}">${g}</div><div class="score">${ov.score??"–"}/100</div>
-        ${ov.unverified?.length?`<div class="meta">Not counted: ${ov.unverified.join(", ")}</div>`:""}</div>
+        ${ov.unverified?.length?`<div class="meta">Not counted: ${ov.unverified.join(", ")}</div>`:""}${ov.previous&&ov.previous.grade?`<div class="meta" style="margin-top:6px">${ov.previous.grade===g?"Unchanged":"Was "+esc(ov.previous.grade)+" ("+esc(ov.previous.score)+")"} since last audit · ${esc(ov.previous.recorded_at)}</div>`:""}</div>
         <button class="ghost" id="speak">▶ Hear the verdict</button>
       </div>
       <div>

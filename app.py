@@ -241,6 +241,15 @@ def run_audit(audit: Audit) -> None:
     for t in threads:
         t.join()
     summary = overall(audit.results)
+    # Compare with the last recorded audit of this site (read before we overwrite it).
+    prev_path = inside(CACHE, f"{audit.domain}.json")
+    if prev_path.exists():
+        try:
+            prev = json.loads(prev_path.read_text(encoding="utf-8"))
+            po = prev.get("overall") or {}
+            summary["previous"] = {"grade": po.get("grade"), "score": po.get("score"), "recorded_at": prev.get("recorded_at")}
+        except Exception:
+            pass
     audit.emit({"type": "overall", "overall": summary})
     audit.done = True
     record = {
