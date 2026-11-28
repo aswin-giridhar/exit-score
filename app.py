@@ -40,6 +40,7 @@ LOGS.mkdir(exist_ok=True)
 
 AGENT = os.getenv("EXITSCORE_AGENT", "h/web-surfer-flash")
 PROBE_MAX_TIME_S = float(os.getenv("EXITSCORE_MAX_TIME_S", "300"))
+QUEUE_ALLOWANCE_S = float(os.getenv("EXITSCORE_QUEUE_ALLOWANCE_S", "1200"))
 PROBE_MAX_STEPS = int(os.getenv("EXITSCORE_MAX_STEPS", "40"))
 ELEVEN_VOICE = os.getenv("ELEVENLABS_VOICE_ID", "JBFqnCBsd6RMkjVDRZzb")
 
@@ -188,7 +189,9 @@ def run_probe(audit: Audit, key: str) -> None:
             audit.raw(key, {"agent_view_error": str(exc)})
 
         steps = 0
-        for ev in handle.stream(timeout_seconds=PROBE_MAX_TIME_S + 60):
+        # H enforces max_time_s on the run itself; this client-side wait must also cover time spent
+        # queued for a parallel slot, which a busy account can make several minutes.
+        for ev in handle.stream(timeout_seconds=PROBE_MAX_TIME_S + QUEUE_ALLOWANCE_S):
             d = ev.model_dump(mode="json") if hasattr(ev, "model_dump") else ev
             audit.raw(key, d)
             info = parse_event(d if isinstance(d, dict) else {"v": d})

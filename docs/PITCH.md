@@ -2,119 +2,117 @@
 
 Repo: https://github.com/aswin-giridhar/exit-score
 
-All numbers below come from real runs on 28 Nov 2026 (`cache/*.json`).
+Every finding quoted here comes from real agent runs on 28 Nov 2026 (`cache/*.json`). Grades are from
+the final runs after the review fixes. Findings marked *(every run)* appeared in all runs of that company.
 
 ---
 
 ## 1. One-liner
 
-**Exit Score checks the exit before you buy.** Four computer-use agents walk a company's real website,
-the way you would, to find out how hard it is to cancel, return something, or reach a human, then
-check that against what customers actually say.
+**Exit Score checks the exit before you buy.** Four computer-use agents go through a company's real website
+the way a customer would, find out how it lets you cancel, get a refund and reach a human, hand you the
+route, and check it all against what customers say.
 
-## 2. The 2-minute pitch (about 290 words, roughly 2:00 spoken)
+## 2. The 2-minute pitch (about 300 words)
 
 > Every bad customer-service story starts the same way: you signed up without knowing how to get out.
 > Reviews tell you how a company behaved *afterwards*. Nothing tells you *before* you commit.
 >
-> Exit Score does. Type in a company, and four H computer-use agents open the real website in
-> parallel. One finds how to cancel. One finds the real returns policy. One finds a route to a human.
-> The fourth reads recent Trustpilot reviews.
+> Exit Score does. Type in a company, and four H computer-use agents open its real website in parallel.
+> One finds how to cancel. One finds the real refund policy. One finds a route to a human. The fourth
+> reads recent Trustpilot reviews. You watch every agent live, and you can steer it or stop it.
 >
-> There's no API for "how hard is it to cancel here". The only way to know is to click through the site
-> like a customer, so that's what the agents do. You can watch every one live, steer it with a message,
-> or stop it.
+> Why computer use? Because "how hard is it to leave?" isn't data anyone publishes. It's something you
+> *discover* by clicking: which menu, which help page, whether the phone number exists at all.
 >
 > *(demo)*
 >
-> We don't let the AI grade anyone. Each agent answers in a strict format: can this be done online, yes
-> or no; which channels exist; how many clicks; is a login needed; what got in the way; and a verbatim
-> quote with the page it came from. The grade is then computed in plain code, and every lost point
-> shows its reason.
+> Here's what the agents found today. **Virgin Media**: you cannot cancel online. It's phone, post or chat,
+> with 30 days' notice *(every run)*. **PureGym**: monthly plans cancel online, but there's no phone number
+> anywhere on the site, only Facebook Messenger or email *(every run)*. **Netflix**: cancel online in a
+> couple of clicks, no fee *(every run)*, but no phone number or email on the website either.
 >
-> Here's what we found today. Netflix: cancel online in a couple of clicks, no fee, grade **B**.
-> PureGym: cancel online, but fixed-term plans can't be, and there's **no phone number on the site**,
-> only Facebook Messenger or email, grade **C**. Virgin Media: **you cannot cancel online**. It's phone
-> 150, post or chat, with 30 days' notice, and a fifth of recent reviews complain about cancelling, grade
-> **D**.
+> And it doesn't just grade them. It hands you the way out: the exact page, the number, the policy
+> sentence, quoted word for word.
 >
-> When a site makes leaving look easy but reviews say otherwise, Exit Score flags it as **claim versus
-> reality**.
+> We don't let the AI grade anyone. Agents answer in a strict format: can this be done online, yes or no;
+> which channels; how many clicks; login needed; what got in the way; and a verbatim quote with its source
+> page. The grade is computed in code, and every lost point shows its reason. We had an independent
+> review attack our scoring before we came up here, and fixed what it found.
 >
-> Reliability: early on, an agent contradicted itself, calling a phone-only cancellation "online". So we
-> stopped trusting its labels and now derive them in code from a yes/no answer. Since then, repeat runs
-> give the same grades: B, C, D.
+> Exit Score has two customers. Shoppers use it to choose. Companies use it on themselves, to find the
+> friction in their own exits before their customers, and from 2027 the UK's new subscription rules, do.
 >
 > Exit Score: check the exit before you buy.
+
+**Say this, not more:** the agents never log in, so Exit Score measures *how a company presents its exit
+before you buy*, which is exactly what a customer can see and what the coming rules regulate. It does
+not see retention screens inside an account. If asked, say so plainly.
 
 ## 3. Live demo script (about 90 seconds)
 
 **Before going on stage**
-- Server running: from `E:\Hackathon\computer_use_hackathon\exit-score` run `..\.venv\Scripts\python -m uvicorn app:app --port 8000`, then open http://127.0.0.1:8000.
-- Logged in to platform.hcompany.ai in another tab (the "watch live" links open there).
-- Volume up for "Hear the verdict".
+- From `E:\Hackathon\computer_use_hackathon\exit-score` run `..\.venv\Scripts\python -m uvicorn app:app --port 8000`
+  and open http://127.0.0.1:8000.
+- Don't run any other audits in the 5 minutes before you go on: the account has 3 parallel agent slots and
+  the live audit needs them.
+- Logged in to platform.hcompany.ai in another tab (the "watch live" links open there). Volume up.
 
 **On stage**
-1. Type `puregym.com` and press **Run audit**. (PureGym is the live pick: it scored 66 and 64, mid-band in C, so its grade is the most stable. Netflix has drifted 81 → 76 → 70, right on the B/C line.)
-   Four cards appear, each showing "starting a cloud browser… Ns".
-2. While they boot (about 60s), talk through the pitch section "There's no API for…".
-3. When screenshots appear, point at one card: "this agent is on PureGym's help centre right now."
-   **Steer it** to show user control: type in the cancel card, e.g. *"Also check if there is a cancellation fee"*.
-4. If the live run is still going at the 60s mark, don't wait: click the **Netflix · B** chip
-   (recorded run) and walk through the label: route, clicks, obstacles, quote, evidence link.
-5. Click **Virgin Media · D**: "you cannot cancel online", plus the reviews row.
-6. Click **▶ Hear the verdict** (ElevenLabs, about 20s).
+1. Type `puregym.com` and press **Run audit**. Four cards appear: "starting a cloud browser… Ns" (about 60s).
+2. While they boot, say the "Why computer use?" lines.
+3. When screenshots appear: "this agent is on PureGym's help centre right now." **Steer** the cancel card:
+   *"Also check whether fixed-term memberships can be cancelled online."*
+4. Don't wait for it to finish (about 4 minutes). Click the **Virgin Media** chip (recorded run, labelled with
+   its time) and walk through it: "cannot cancel online", the phone number it found, the review counts.
+5. Click **▶ Hear the verdict** (ElevenLabs, about 20s).
+6. If the PureGym run has finished, scroll to its label. If not: "it's still working, and the agents take as
+   long as a careful customer would."
 
-**If anything fails live:** the recorded chips are real runs from today, labelled with their time. Say so.
+**If anything fails live:** the chips are real runs from today. Say so.
 
 ## 4. Likely Q&A
 
-- **"Isn't this just scraping?"** No. Cancel flows sit behind menus, help centres, chatbots and cookie walls. The agent
-  navigates them visually, as a customer does. On PureGym, the help centre is a chatbot-style FAQ with no contact
-  details; the agent worked through the menus, then the sitemap, and found the `/contact/` page.
-- **"How reliable is it?"** Each company was audited at least twice. Since the labelling fix, grade letters have held
-  (scores moved by ≤5). Virgin Media's very first run scored F under the old labelling, which is what prompted the fix. Answers are
-  schema-validated; an answer that doesn't match is shown as *unverified*, never scored as zero.
-- **"Can the AI be gamed by a company's website?"** Agents are read-only (no logins, forms or purchases), only
-  http(s) evidence links are rendered, and the grade comes from code, not from the model.
-- **"Who pays?"** Consumers for free, as a browser extension at checkout. Comparison sites and consumer groups
-  pay for the data. Companies pay to audit themselves before the UK's DMCC subscription rules take effect
-  (expected Jan 2027, not yet confirmed).
-- **"Why these weights?"** Cancel 35%, returns 25%, human 20%, reviews 20%. These are judgement calls, kept in one
-  place (`exitscore/scoring.py`) and shown openly.
+- **"Does it see the real cancel flow?"** No, and we chose that: no logins, no forms, read-only. It measures what
+  a company shows a customer *before* they buy, which is the decision point and what the DMCC subscription rules
+  regulate (expected Jan 2027, not yet formally confirmed). A logged-in mode on the user's own desktop is the next step.
+- **"Couldn't a search engine do this?"** It can find a policy page; it can't tell you that Virgin Media's phone
+  number only appears deep in the help pages, or that PureGym's help centre has no contact details at all. That is
+  discoverability, and you only get it by navigating.
+- **"How reliable is it?"** Answers are schema-validated, and anything that doesn't validate shows as *unverified*,
+  never as a zero. If the cancel check fails there is no letter grade at all, just a "?". An independent review
+  found real scoring bugs (an empty Trustpilot page scored 100; a "no refunds" policy scored 92) and we fixed them
+  today. Grades can still move between runs because live sites and agent paths vary; the findings above are the
+  ones that repeated in every run.
+- **"Can a website game it?"** Agents are read-only, only http(s) evidence links are shown, and the grade comes from
+  code, not from the model.
+- **"Who pays?"** Shoppers free, as a check at the moment of purchase. Companies pay to audit and fix their own
+  exits. Comparison sites and consumer groups license the data.
+- **"Why these weights?"** Cancel 35%, refunds 25%, human 20%, reviews 20%. These are judgement calls, in one place
+  (`exitscore/scoring.py`), and shown openly.
 
-## 5. Submission text (showcase.hcompany.ai/submit)
+## 5. Submission (HoloVerse via the holoverse skill)
 
-**Name:** Exit Score
-
-**Tagline:** Check the exit before you buy.
-
-**Description:**
-Exit Score sends four H computer-use agents to a company's real website before you sign up, to find out
-how to cancel, how to return, and how to reach a human. A fourth agent reads recent Trustpilot reviews.
-Each agent answers in a typed schema (online yes/no, channels, clicks, login, obstacles, a verbatim quote
-and the evidence URL), and the grade is computed deterministically in code, with every point explained.
-Contradictions between what the site claims and what reviews report are flagged as "claim vs reality".
-You can watch each agent live, steer it, or stop it, and ElevenLabs reads out the verdict.
-Real results from 28 Nov: Netflix B, PureGym C (no phone number on the site), Virgin Media D (no online
-cancellation).
-
-**How it uses the Agents API:** 4 parallel `h/web-surfer-flash` sessions with `answer_schema` (Pydantic),
-live event streaming for screenshots and commentary, `agent_view_url` for live viewing, `send_message`
-for mid-run steering, `cancel` for stopping, and `queue=True` to fit the parallel-session limit.
-
-**Code:** https://github.com/aswin-giridhar/exit-score
+- **Title:** Exit Score
+- **Tagline:** Check the exit before you buy: four agents find how hard it is to cancel, return and reach a
+  human, then check reviews.
+- **Try task:** Run an Exit Score audit for PureGym (puregym.com).
+- **Link:** https://github.com/aswin-giridhar/exit-score
+- **Spec:** `holoverse/exit-score/agent.json`: an `exit-score` manager delegating in parallel to four browser
+  subagents, each with a typed `answer_format`, generated from the same probe definitions as the web app.
 
 ## 6. X post (for the £250 best-post prize)
 
 > Before you subscribe to anything, would you like to know how hard it is to leave?
 >
-> We built Exit Score at the H Company Computer Use Hackathon in London: 4 AI agents click through a
-> company's real site to find how to cancel, return, and reach a human, then check it against reviews.
+> At the H Company Computer Use Hackathon in London we built Exit Score: 4 AI agents click through a
+> company's real website to find how to cancel, get a refund and reach a human, then check it against reviews.
 >
-> Today: Netflix B. PureGym C. Virgin Media D.
+> Today they found one big UK broadband provider you can't cancel online, and a gym chain with no phone number
+> anywhere on its site.
 >
 > Check the exit before you buy. 🚪
 > github.com/aswin-giridhar/exit-score
 
-(Add H Company's X handle and a 20s screen recording of the four live cards. Posts with video do better.)
+(Add H Company's X handle and a 20s screen recording of the four live cards. Naming companies in a
+public post is your call; the version above doesn't.)
