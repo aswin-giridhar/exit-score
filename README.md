@@ -30,9 +30,23 @@ copy .env.example .env   # then add HAI_API_KEY and ELEVENLABS_API_KEY
 Open http://127.0.0.1:8000 and enter a site such as `netflix.com`.
 Recorded runs in `cache/` load instantly from the chips under the search box.
 
+## Also on HoloVerse (H Showcase)
+
+The same four-researcher audit is published as a portable H agent spec in
+`holoverse/exit-score/agent.json`: an `exit-score` manager that delegates in parallel to
+`exit-score-cancel`, `exit-score-returns`, `exit-score-human` and `exit-score-reviews`, each with a
+typed `answer_format`. It is generated from `exitscore/probes.py`, so the app and the agent cannot
+drift apart:
+
+```powershell
+.venv\Scripts\python holoverse\build_agent.py
+```
+
 ## Layout
 
 - `exitscore/probes.py`: agent tasks, guardrails and answer schemas
 - `exitscore/scoring.py`: deterministic, explainable scoring
 - `app.py`: FastAPI server: runs the agents in parallel, streams events (SSE), proxies screenshots, voice
 - `static/index.html`: the UI
+- `holoverse/`: H agent spec generator and the published spec
+- `docs/PITCH.md`: pitch, demo script, Q&A, submission text

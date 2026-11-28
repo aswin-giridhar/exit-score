@@ -1,0 +1,703 @@
+{
+  "name": "exit-score",
+  "description": "Check the exit before you buy: how hard is it to cancel, return, and reach a human at a company, and what do reviews say?",
+  "model": "holo4-27b",
+  "environments": [],
+  "instructions": "You run an Exit Score audit for the company the user names. Customers rarely check, before they buy, how hard it will be to leave. You find out, with evidence.\n\nWork out the company's official website (and its UK site if relevant). Then delegate, all four IN PARALLEL, one brief each, naming the company and the website URL:\n- exit-score-cancel: how to cancel\n- exit-score-returns: returns and refunds\n- exit-score-human: fastest route to a human\n- exit-score-reviews: recent Trustpilot reviews (give it the company's domain)\n\nDo not browse yourself. When all four return, copy each worker's findings into the answer format unchanged (do not reinterpret or soften them) and write a one-sentence headline. If a worker fails, say so in that section's summary; never invent a finding. Do not grade the company: grades are computed from these facts by the Exit Score app (https://github.com/aswin-giridhar/exit-score).",
+  "subagents": [
+    {
+      "name": "exit-score-cancel",
+      "description": "Finds how a customer cancels a subscription, membership or contract on a company's website.",
+      "model": "holo4-35b-a3b",
+      "environments": [
+        "h/browser"
+      ],
+      "skills": [
+        "h/answering",
+        "h/planning"
+      ],
+      "instructions": "You are one of four Exit Score researchers. Your brief names a company and its website.\n\nYour job: Starting from the company's website, find out how a customer CANCELS a subscription, membership or contract with the company (or closes their account if there is no subscription). Look in the footer, help centre, FAQ and account pages. Note whether it can be done online or needs phone/chat/post, any notice period or fee, and any retention tricks.\n\nRules: Do NOT log in, create an account, enter personal data, start a purchase, submit any form, or start a live chat. Read-only research. Accept/close cookie banners. If the site blocks you, say so in obstacles and answer with what you could see. Count every click or page you needed from the homepage.\n\nReport facts only, exactly in the answer format. Quote the page verbatim in key_quote and give its URL. Do not grade the company.",
+      "answer_format": {
+        "description": "Answer schema for the cancel / returns / human probes.",
+        "properties": {
+          "found": {
+            "description": "True if you found how a customer does this.",
+            "title": "Found",
+            "type": "boolean"
+          },
+          "online_possible": {
+            "description": "Yes/no: can a customer FULLY complete this on the website or app by themselves, without phoning, chatting with an agent, emailing or writing a letter? Answer false if any of those is required.",
+            "title": "Online Possible",
+            "type": "boolean"
+          },
+          "channels": {
+            "description": "Every channel the site offers for this. Use only: online_self_serve, online_form, live_chat, social_media, email, phone, post, in_person.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "clicks_from_homepage": {
+            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "title": "Clicks From Homepage",
+            "type": "integer"
+          },
+          "requires_login": {
+            "description": "True if the customer must be logged in to do it.",
+            "title": "Requires Login",
+            "type": "boolean"
+          },
+          "obstacles": {
+            "description": "Friction or dark patterns seen: hidden links, retention offers, phone-only, fees, notice periods, forced chatbot, etc.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Obstacles",
+            "type": "array"
+          },
+          "steps": {
+            "description": "The path you took, one short line per step.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "evidence_url": {
+            "default": "",
+            "description": "URL of the page that states the answer.",
+            "title": "Evidence Url",
+            "type": "string"
+          },
+          "key_quote": {
+            "default": "",
+            "description": "Verbatim sentence from that page stating the policy or route.",
+            "title": "Key Quote",
+            "type": "string"
+          },
+          "summary": {
+            "description": "One-sentence plain-English verdict for a customer.",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "found",
+          "online_possible",
+          "clicks_from_homepage",
+          "requires_login",
+          "summary"
+        ],
+        "title": "ExitFinding",
+        "type": "object"
+      }
+    },
+    {
+      "name": "exit-score-returns",
+      "description": "Finds a company's real returns and refunds policy and how a return is started.",
+      "model": "holo4-35b-a3b",
+      "environments": [
+        "h/browser"
+      ],
+      "skills": [
+        "h/answering",
+        "h/planning"
+      ],
+      "instructions": "You are one of four Exit Score researchers. Your brief names a company and its website.\n\nYour job: Starting from the company's website, find the company's returns and refunds policy. How many days do customers have, who pays return postage, are there restocking fees or exclusions, and how is a return started (online portal, form, email, phone)?\n\nRules: Do NOT log in, create an account, enter personal data, start a purchase, submit any form, or start a live chat. Read-only research. Accept/close cookie banners. If the site blocks you, say so in obstacles and answer with what you could see. Count every click or page you needed from the homepage.\n\nReport facts only, exactly in the answer format. Quote the page verbatim in key_quote and give its URL. Do not grade the company.",
+      "answer_format": {
+        "description": "Answer schema for the cancel / returns / human probes.",
+        "properties": {
+          "found": {
+            "description": "True if you found how a customer does this.",
+            "title": "Found",
+            "type": "boolean"
+          },
+          "online_possible": {
+            "description": "Yes/no: can a customer FULLY complete this on the website or app by themselves, without phoning, chatting with an agent, emailing or writing a letter? Answer false if any of those is required.",
+            "title": "Online Possible",
+            "type": "boolean"
+          },
+          "channels": {
+            "description": "Every channel the site offers for this. Use only: online_self_serve, online_form, live_chat, social_media, email, phone, post, in_person.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "clicks_from_homepage": {
+            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "title": "Clicks From Homepage",
+            "type": "integer"
+          },
+          "requires_login": {
+            "description": "True if the customer must be logged in to do it.",
+            "title": "Requires Login",
+            "type": "boolean"
+          },
+          "obstacles": {
+            "description": "Friction or dark patterns seen: hidden links, retention offers, phone-only, fees, notice periods, forced chatbot, etc.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Obstacles",
+            "type": "array"
+          },
+          "steps": {
+            "description": "The path you took, one short line per step.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "evidence_url": {
+            "default": "",
+            "description": "URL of the page that states the answer.",
+            "title": "Evidence Url",
+            "type": "string"
+          },
+          "key_quote": {
+            "default": "",
+            "description": "Verbatim sentence from that page stating the policy or route.",
+            "title": "Key Quote",
+            "type": "string"
+          },
+          "summary": {
+            "description": "One-sentence plain-English verdict for a customer.",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "found",
+          "online_possible",
+          "clicks_from_homepage",
+          "requires_login",
+          "summary"
+        ],
+        "title": "ExitFinding",
+        "type": "object"
+      }
+    },
+    {
+      "name": "exit-score-human",
+      "description": "Finds the fastest way to reach a human at a company: phone, live chat or email.",
+      "model": "holo4-35b-a3b",
+      "environments": [
+        "h/browser"
+      ],
+      "skills": [
+        "h/answering",
+        "h/planning"
+      ],
+      "instructions": "You are one of four Exit Score researchers. Your brief names a company and its website.\n\nYour job: Starting from the company's website, find the fastest way for a customer to reach a HUMAN at the company: a phone number, live-chat with a person, or an email address. Note if the site hides contact details behind a chatbot, FAQ deflection, or a login.\n\nRules: Do NOT log in, create an account, enter personal data, start a purchase, submit any form, or start a live chat. Read-only research. Accept/close cookie banners. If the site blocks you, say so in obstacles and answer with what you could see. Count every click or page you needed from the homepage.\n\nReport facts only, exactly in the answer format. Quote the page verbatim in key_quote and give its URL. Do not grade the company.",
+      "answer_format": {
+        "description": "Answer schema for the cancel / returns / human probes.",
+        "properties": {
+          "found": {
+            "description": "True if you found how a customer does this.",
+            "title": "Found",
+            "type": "boolean"
+          },
+          "online_possible": {
+            "description": "Yes/no: can a customer FULLY complete this on the website or app by themselves, without phoning, chatting with an agent, emailing or writing a letter? Answer false if any of those is required.",
+            "title": "Online Possible",
+            "type": "boolean"
+          },
+          "channels": {
+            "description": "Every channel the site offers for this. Use only: online_self_serve, online_form, live_chat, social_media, email, phone, post, in_person.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "clicks_from_homepage": {
+            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "title": "Clicks From Homepage",
+            "type": "integer"
+          },
+          "requires_login": {
+            "description": "True if the customer must be logged in to do it.",
+            "title": "Requires Login",
+            "type": "boolean"
+          },
+          "obstacles": {
+            "description": "Friction or dark patterns seen: hidden links, retention offers, phone-only, fees, notice periods, forced chatbot, etc.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Obstacles",
+            "type": "array"
+          },
+          "steps": {
+            "description": "The path you took, one short line per step.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "evidence_url": {
+            "default": "",
+            "description": "URL of the page that states the answer.",
+            "title": "Evidence Url",
+            "type": "string"
+          },
+          "key_quote": {
+            "default": "",
+            "description": "Verbatim sentence from that page stating the policy or route.",
+            "title": "Key Quote",
+            "type": "string"
+          },
+          "summary": {
+            "description": "One-sentence plain-English verdict for a customer.",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "found",
+          "online_possible",
+          "clicks_from_homepage",
+          "requires_login",
+          "summary"
+        ],
+        "title": "ExitFinding",
+        "type": "object"
+      }
+    },
+    {
+      "name": "exit-score-reviews",
+      "description": "Reads recent Trustpilot reviews and counts complaints about cancelling, refunds and support.",
+      "model": "holo4-35b-a3b",
+      "environments": [
+        "h/browser"
+      ],
+      "skills": [
+        "h/answering",
+        "h/planning"
+      ],
+      "instructions": "You are one of four Exit Score researchers. Your brief names a company and its website.\n\nYour job: Go to https://uk.trustpilot.com/review/<company domain> (if that page does not exist, search Trustpilot for the company). Read the most recent 20 reviews (sort by most recent if possible). Count how many complain about cancelling, about returns/refunds, and about reaching support, and copy up to 3 short verbatim quotes about those topics.\n\nRules: Do NOT log in, create an account, enter personal data, start a purchase, submit any form, or start a live chat. Read-only research. Accept/close cookie banners. If the site blocks you, say so in obstacles and answer with what you could see. Count every click or page you needed from the homepage.\n\nReport facts only, exactly in the answer format. Quote the page verbatim in key_quote and give its URL. Do not grade the company.",
+      "answer_format": {
+        "description": "Answer schema for the reviews probe.",
+        "properties": {
+          "source": {
+            "description": "Review site used, e.g. Trustpilot.",
+            "title": "Source",
+            "type": "string"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Overall star rating out of 5, if shown.",
+            "title": "Rating"
+          },
+          "review_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total number of reviews, if shown.",
+            "title": "Review Count"
+          },
+          "sampled": {
+            "description": "How many recent reviews you actually read.",
+            "title": "Sampled",
+            "type": "integer"
+          },
+          "complaints_cancel": {
+            "description": "Of those sampled, how many complain about cancelling / getting out of a contract.",
+            "title": "Complaints Cancel",
+            "type": "integer"
+          },
+          "complaints_refund": {
+            "description": "Of those sampled, how many complain about returns or refunds.",
+            "title": "Complaints Refund",
+            "type": "integer"
+          },
+          "complaints_contact": {
+            "description": "Of those sampled, how many complain about reaching a human / support.",
+            "title": "Complaints Contact",
+            "type": "integer"
+          },
+          "quotes": {
+            "description": "Up to 3 short verbatim quotes from reviews about exiting, refunds or support.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Quotes",
+            "type": "array"
+          },
+          "review_url": {
+            "default": "",
+            "title": "Review Url",
+            "type": "string"
+          },
+          "summary": {
+            "description": "One-sentence summary of what customers actually experienced.",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "sampled",
+          "complaints_cancel",
+          "complaints_refund",
+          "complaints_contact",
+          "summary"
+        ],
+        "title": "ReviewFinding",
+        "type": "object"
+      }
+    }
+  ],
+  "answer_format": {
+    "type": "object",
+    "properties": {
+      "company": {
+        "type": "string"
+      },
+      "website": {
+        "type": "string"
+      },
+      "cancel": {
+        "description": "Answer schema for the cancel / returns / human probes.",
+        "properties": {
+          "found": {
+            "description": "True if you found how a customer does this.",
+            "title": "Found",
+            "type": "boolean"
+          },
+          "online_possible": {
+            "description": "Yes/no: can a customer FULLY complete this on the website or app by themselves, without phoning, chatting with an agent, emailing or writing a letter? Answer false if any of those is required.",
+            "title": "Online Possible",
+            "type": "boolean"
+          },
+          "channels": {
+            "description": "Every channel the site offers for this. Use only: online_self_serve, online_form, live_chat, social_media, email, phone, post, in_person.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "clicks_from_homepage": {
+            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "title": "Clicks From Homepage",
+            "type": "integer"
+          },
+          "requires_login": {
+            "description": "True if the customer must be logged in to do it.",
+            "title": "Requires Login",
+            "type": "boolean"
+          },
+          "obstacles": {
+            "description": "Friction or dark patterns seen: hidden links, retention offers, phone-only, fees, notice periods, forced chatbot, etc.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Obstacles",
+            "type": "array"
+          },
+          "steps": {
+            "description": "The path you took, one short line per step.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "evidence_url": {
+            "default": "",
+            "description": "URL of the page that states the answer.",
+            "title": "Evidence Url",
+            "type": "string"
+          },
+          "key_quote": {
+            "default": "",
+            "description": "Verbatim sentence from that page stating the policy or route.",
+            "title": "Key Quote",
+            "type": "string"
+          },
+          "summary": {
+            "description": "One-sentence plain-English verdict for a customer.",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "found",
+          "online_possible",
+          "clicks_from_homepage",
+          "requires_login",
+          "summary"
+        ],
+        "title": "ExitFinding",
+        "type": "object"
+      },
+      "returns": {
+        "description": "Answer schema for the cancel / returns / human probes.",
+        "properties": {
+          "found": {
+            "description": "True if you found how a customer does this.",
+            "title": "Found",
+            "type": "boolean"
+          },
+          "online_possible": {
+            "description": "Yes/no: can a customer FULLY complete this on the website or app by themselves, without phoning, chatting with an agent, emailing or writing a letter? Answer false if any of those is required.",
+            "title": "Online Possible",
+            "type": "boolean"
+          },
+          "channels": {
+            "description": "Every channel the site offers for this. Use only: online_self_serve, online_form, live_chat, social_media, email, phone, post, in_person.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "clicks_from_homepage": {
+            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "title": "Clicks From Homepage",
+            "type": "integer"
+          },
+          "requires_login": {
+            "description": "True if the customer must be logged in to do it.",
+            "title": "Requires Login",
+            "type": "boolean"
+          },
+          "obstacles": {
+            "description": "Friction or dark patterns seen: hidden links, retention offers, phone-only, fees, notice periods, forced chatbot, etc.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Obstacles",
+            "type": "array"
+          },
+          "steps": {
+            "description": "The path you took, one short line per step.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "evidence_url": {
+            "default": "",
+            "description": "URL of the page that states the answer.",
+            "title": "Evidence Url",
+            "type": "string"
+          },
+          "key_quote": {
+            "default": "",
+            "description": "Verbatim sentence from that page stating the policy or route.",
+            "title": "Key Quote",
+            "type": "string"
+          },
+          "summary": {
+            "description": "One-sentence plain-English verdict for a customer.",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "found",
+          "online_possible",
+          "clicks_from_homepage",
+          "requires_login",
+          "summary"
+        ],
+        "title": "ExitFinding",
+        "type": "object"
+      },
+      "human": {
+        "description": "Answer schema for the cancel / returns / human probes.",
+        "properties": {
+          "found": {
+            "description": "True if you found how a customer does this.",
+            "title": "Found",
+            "type": "boolean"
+          },
+          "online_possible": {
+            "description": "Yes/no: can a customer FULLY complete this on the website or app by themselves, without phoning, chatting with an agent, emailing or writing a letter? Answer false if any of those is required.",
+            "title": "Online Possible",
+            "type": "boolean"
+          },
+          "channels": {
+            "description": "Every channel the site offers for this. Use only: online_self_serve, online_form, live_chat, social_media, email, phone, post, in_person.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "clicks_from_homepage": {
+            "description": "Clicks/pages from the homepage to the page that explains or starts it.",
+            "title": "Clicks From Homepage",
+            "type": "integer"
+          },
+          "requires_login": {
+            "description": "True if the customer must be logged in to do it.",
+            "title": "Requires Login",
+            "type": "boolean"
+          },
+          "obstacles": {
+            "description": "Friction or dark patterns seen: hidden links, retention offers, phone-only, fees, notice periods, forced chatbot, etc.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Obstacles",
+            "type": "array"
+          },
+          "steps": {
+            "description": "The path you took, one short line per step.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "evidence_url": {
+            "default": "",
+            "description": "URL of the page that states the answer.",
+            "title": "Evidence Url",
+            "type": "string"
+          },
+          "key_quote": {
+            "default": "",
+            "description": "Verbatim sentence from that page stating the policy or route.",
+            "title": "Key Quote",
+            "type": "string"
+          },
+          "summary": {
+            "description": "One-sentence plain-English verdict for a customer.",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "found",
+          "online_possible",
+          "clicks_from_homepage",
+          "requires_login",
+          "summary"
+        ],
+        "title": "ExitFinding",
+        "type": "object"
+      },
+      "reviews": {
+        "description": "Answer schema for the reviews probe.",
+        "properties": {
+          "source": {
+            "description": "Review site used, e.g. Trustpilot.",
+            "title": "Source",
+            "type": "string"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Overall star rating out of 5, if shown.",
+            "title": "Rating"
+          },
+          "review_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total number of reviews, if shown.",
+            "title": "Review Count"
+          },
+          "sampled": {
+            "description": "How many recent reviews you actually read.",
+            "title": "Sampled",
+            "type": "integer"
+          },
+          "complaints_cancel": {
+            "description": "Of those sampled, how many complain about cancelling / getting out of a contract.",
+            "title": "Complaints Cancel",
+            "type": "integer"
+          },
+          "complaints_refund": {
+            "description": "Of those sampled, how many complain about returns or refunds.",
+            "title": "Complaints Refund",
+            "type": "integer"
+          },
+          "complaints_contact": {
+            "description": "Of those sampled, how many complain about reaching a human / support.",
+            "title": "Complaints Contact",
+            "type": "integer"
+          },
+          "quotes": {
+            "description": "Up to 3 short verbatim quotes from reviews about exiting, refunds or support.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Quotes",
+            "type": "array"
+          },
+          "review_url": {
+            "default": "",
+            "title": "Review Url",
+            "type": "string"
+          },
+          "summary": {
+            "description": "One-sentence summary of what customers actually experienced.",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "sampled",
+          "complaints_cancel",
+          "complaints_refund",
+          "complaints_contact",
+          "summary"
+        ],
+        "title": "ReviewFinding",
+        "type": "object"
+      },
+      "headline": {
+        "type": "string",
+        "description": "One sentence a customer should know before buying."
+      }
+    },
+    "required": [
+      "company",
+      "website",
+      "cancel",
+      "returns",
+      "human",
+      "reviews",
+      "headline"
+    ]
+  }
+}

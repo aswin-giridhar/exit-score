@@ -1,0 +1,7 @@
+{
+  "slug": "exit-score",
+  "title": "Exit Score",
+  "tagline": "Check the exit before you buy: four agents find how hard it is to cancel, return and reach a human, then check reviews.",
+  "try_task": "Run an Exit Score audit for PureGym (puregym.com).",
+  "link": "https://github.com/aswin-giridhar/exit-score"
+}

@@ -50,7 +50,7 @@ check that against what customers actually say.
 ## 3. Live demo script (about 90 seconds)
 
 **Before going on stage**
-- Server running (`.venv\Scripts\python -m uvicorn app:app --port 8000`), page open at http://127.0.0.1:8000.
+- Server running: from `E:\Hackathon\computer_use_hackathon\exit-score` run `..\.venv\Scripts\python -m uvicorn app:app --port 8000`, then open http://127.0.0.1:8000.
 - Logged in to platform.hcompany.ai in another tab (the "watch live" links open there).
 - Volume up for "Hear the verdict".
 
