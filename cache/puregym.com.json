@@ -2,13 +2,13 @@
   "domain": "puregym.com",
   "name": "PureGym",
   "url": "https://puregym.com",
-  "recorded_at": "2026-11-28 13:08",
+  "recorded_at": "2026-11-28 13:53",
   "agent": "h/web-surfer-flash",
   "results": {
     "cancel": {
       "status": "done",
-      "session_id": "80ccffed-b68b-4b69-b3ee-277a47217319",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/80ccffed-b68b-4b69-b3ee-277a47217319",
+      "session_id": "22477b59-f3ce-4e36-982b-363efbf7da9e",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/22477b59-f3ce-4e36-982b-363efbf7da9e",
       "agent_status": "idle",
       "outcome": null,
       "finding": {
@@ -18,34 +18,22 @@
           "online_self_serve",
           "email",
           "phone",
-          "social_media"
+          "live_chat"
         ],
+        "not_applicable": false,
+        "refund_available": true,
         "clicks_from_homepage": 3,
         "requires_login": true,
         "obstacles": [
-          "Online cancellation requires logging in to Member's Area (not possible for research without account)",
-          "Cancellation must be done 4+ working days before next payment",
-          "Some membership types cannot be cancelled online (fixed-term, buddy, corporate, frozen)",
-          "Site pushes users toward freezing rather than cancelling (retention messaging with freeze buttons)"
+          "Online cancellation only available if 4+ working days before next payment",
+          "Fixed-term memberships cannot be cancelled online - must contact Member Services",
+          "If payment already processed, must cancel direct debit through bank or wait 3 days",
+          "Cancellation page pushes freezing over cancelling as retention tactic"
         ],
-        "steps": [
-          "Navigated to https://www.puregym.com",
-          "Accepted cookie banner",
-          "Scrolled to footer, clicked 'Help & Contact'",
-          "Clicked 'How do I cancel my monthly membership?' article",
-          "Read full monthly cancellation process (5 steps, 4 working days notice)",
-          "Clicked 'Why can't I cancel my PureGym membership online?' article",
-          "Read reasons online cancellation unavailable + alternatives (bank direct debit, email member.services@puregym.com)",
-          "Clicked 'How do I cancel my Fixed Term membership?' article",
-          "Read fixed-term cancellation (Member Services only, possible 50% pro rata refund)",
-          "Clicked 'Can I stop my cancellation?' article",
-          "Read retention mechanism (can stop cancellation, team may try to retain)",
-          "Clicked 'What is the Money Back Guarantee?' article",
-          "Read 14-day money back guarantee (refund of remainder + joining fee)"
-        ],
-        "evidence_url": "https://www.puregym.com/help-centre/#/categories/43de6060-2d1c-4fcf-a3e9-c38c181643ac",
-        "key_quote": "\"The easiest way to cancel your membership is through the online cancellation process. Please cancel your membership at least 4 working days before your next payment is due to ensure no further payments are collected. Once that's done, your membership will end the day before your next payment day.\"",
-        "summary": "Monthly members can cancel online via Member's Area (5-step process) with 4 working days' notice before next payment; no fee. Fixed-term members must contact Member Services (possible 50% pro rata refund). First 14 days: full refund of remainder + joining fee. Retention tricks include pushing freeze over cancel and a 'stop cancellation' option where team may try to retain you.",
+        "steps": [],
+        "evidence_url": "https://www.puregym.com/help-centre/",
+        "key_quote": "",
+        "summary": "PureGym monthly memberships can be cancelled online via the Member's Area with 4 working days' notice and no fee. Fixed-term memberships must be cancelled through Member Services (phone/email) and may receive a 50% pro-rata refund.",
         "route": "online_self_serve"
       },
       "score": 63,
@@ -57,85 +45,71 @@
     },
     "returns": {
       "status": "done",
-      "session_id": "9fc353bc-1faf-4239-bcfe-285e6d0b5bbc",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/9fc353bc-1faf-4239-bcfe-285e6d0b5bbc",
+      "session_id": "6cc8509d-9785-4885-85e4-70d7deecb05d",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/6cc8509d-9785-4885-85e4-70d7deecb05d",
       "agent_status": "idle",
       "outcome": null,
       "finding": {
         "found": true,
         "online_possible": true,
         "channels": [
-          "online_self_serve"
+          "email",
+          "social_media"
         ],
-        "clicks_from_homepage": 6,
+        "not_applicable": false,
+        "refund_available": true,
+        "clicks_from_homepage": 4,
         "requires_login": false,
         "obstacles": [],
-        "steps": [
-          "Navigated to https://www.puregym.com",
-          "Accepted cookie consent banner",
-          "Scrolled to footer and expanded 'Serious Stuff' section",
-          "Clicked 'Help & Contact' link",
-          "Searched 'returns and refunds' in Help Centre",
-          "Clicked 'What is the Money Back Guarantee?' article"
-        ],
-        "evidence_url": "https://www.puregym.com/help-centre/#/articles/what-is-the-money-back-guarantee----7c4fbadd-c7e8-4d2c-af3c-3e8a16a8a4e6",
-        "key_quote": "\"In line with government legislation, monthly members who are within their first 14 days of membership are entitled to a refund of the remainder of the month and any joining fee that they paid if they want to cancel immediately. Please message us on Facebook or email us if you're cancelling in your first 14 days.\"",
-        "summary": "PureGym's refund policy: Monthly members have 14 days to cancel and receive a refund of the remaining month and any joining fee. No restocking fees apply. Refunds are initiated by messaging on Facebook or emailing PureGym.",
+        "steps": [],
+        "evidence_url": "https://www.puregym.com/membership-terms-conditions/",
+        "key_quote": "You are entitled to cancel your membership and receive a full refund of any fees paid if you let us know no later than 14 days after the date when this contract came into existence (the cooling-off period). ... If you change your mind, contact member.services@puregym.com to let us know.",
+        "summary": "PureGym's refund policy (cooling-off period): customers have 14 days to cancel and receive a full refund of all fees paid. No return postage applies (no physical products). No restocking fees. No exclusions beyond the 14-day window. Cancellations are started by emailing member.services@puregym.com (or via Facebook per the help centre).",
         "route": "online_self_serve"
       },
-      "score": 85,
+      "score": 95,
       "reasons": [
         "Route: online self serve (base 100)",
-        "6 clicks deep (-15)"
+        "4 clicks deep (-5)"
       ]
     },
     "human": {
       "status": "done",
-      "session_id": "502d06ea-146e-4077-b3ef-dd0e2c3c0764",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/502d06ea-146e-4077-b3ef-dd0e2c3c0764",
-      "agent_status": "idle",
+      "session_id": "4f72706c-ed67-4088-bf17-324797caf476",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/4f72706c-ed67-4088-bf17-324797caf476",
+      "agent_status": "completed",
       "outcome": null,
       "finding": {
         "found": true,
         "online_possible": true,
         "channels": [
-          "online_self_serve",
-          "social_media",
-          "email"
+          "email",
+          "social_media"
         ],
-        "clicks_from_homepage": 3,
+        "not_applicable": false,
+        "refund_available": null,
+        "clicks_from_homepage": 4,
         "requires_login": false,
         "obstacles": [
-          "No phone number displayed on official website",
-          "No live chat widget on their own site \u2014 only Facebook Messenger",
-          "Email address not shown directly; must click Email button (likely opens contact form)",
-          "Help Centre is FAQ-only with no direct contact info",
-          "Site pushes self-service over human contact"
+          "No phone number available on the website. No live chat with a human agent - the help centre uses a self-service FAQ chatbot (the 'Ask me anything' search bar), not live human chat. Contact options are limited to email and social media (Facebook, Instagram, LinkedIn, TikTok, YouTube)."
         ],
-        "steps": [
-          "Navigated to puregym.com homepage",
-          "Accepted cookie banner",
-          "Scrolled to footer, clicked Help & Contact",
-          "Navigated to Help Centre page",
-          "Clicked Help & Contact link again \u2192 went to Contact Us page",
-          "Searched web for phone/email to verify",
-          "Searched Help Centre for 'phone' \u2014 no phone number in FAQs"
-        ],
-        "evidence_url": "https://www.puregym.com/contact/",
-        "key_quote": "\"you can get in touch with us via social where we will aim to respond as quickly as possible. Alternatively you can email if you prefer.\"",
-        "summary": "Fastest human contact: Facebook Messenger (real-time) or email member.services@puregym.com. No phone number or self-hosted live chat is available on puregym.com.",
+        "steps": [],
+        "evidence_url": "https://www.puregym.com/help-centre/#/articles/need-help-with-your-membership----e69d09e0-6d22-437f-a5a6-bee533ec2548",
+        "key_quote": "\"You can contact us by email at member.services@puregym.com and on Facebook and Instagram.\"",
+        "summary": "PureGym's primary contact method is email at member.services@puregym.com (UK Member Services team). There is no phone number or live chat with a human agent available on the website.",
         "route": "email"
       },
-      "score": 18,
+      "score": 37,
       "reasons": [
         "Route: email (base 50)",
-        "5 obstacle(s) (-32)"
+        "4 clicks deep (-5)",
+        "1 obstacle(s) (-8)"
       ]
     },
     "reviews": {
       "status": "done",
-      "session_id": "bfc66537-90cc-45f6-a408-2541700b63d7",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/bfc66537-90cc-45f6-a408-2541700b63d7",
+      "session_id": "1fb21fac-77af-4eb6-92ac-d954bc50f137",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/1fb21fac-77af-4eb6-92ac-d954bc50f137",
       "agent_status": "idle",
       "outcome": null,
       "finding": {
@@ -146,11 +120,9 @@
         "complaints_cancel": 0,
         "complaints_refund": 0,
         "complaints_contact": 1,
-        "quotes": [
-          "I already emailed over 7 weeks ago and am still waiting for a response or a mere update."
-        ],
+        "quotes": [],
         "review_url": "https://uk.trustpilot.com/review/www.puregym.com",
-        "summary": "Out of 20 most recent reviews, 0 complained about cancelling, 0 about refunds, and 1 about reaching support (Drew Nzama's review mentioned emailing 7 weeks ago with no response)."
+        "summary": "PureGym UK's Trustpilot profile has 4.0 stars and 68,015 reviews \u2014 the busiest of the PureGym profiles. In the 20 most recent reviews, only 1 complained about reaching support (no complaints about cancelling or refunds)."
       },
       "score": 85,
       "reasons": [
@@ -160,14 +132,15 @@
     }
   },
   "overall": {
-    "score": 64,
-    "grade": "C",
+    "score": 70,
+    "grade": "B",
     "unverified": [],
     "gaps": [],
+    "provisional": false,
     "previous": {
       "grade": "C",
-      "score": 66,
-      "recorded_at": "2026-11-28 12:50"
+      "score": 64,
+      "recorded_at": "2026-11-28 13:08"
     }
   }
 }

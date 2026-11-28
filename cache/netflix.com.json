@@ -2,13 +2,13 @@
   "domain": "netflix.com",
   "name": "Netflix",
   "url": "https://netflix.com",
-  "recorded_at": "2026-11-28 13:16",
+  "recorded_at": "2026-11-28 13:59",
   "agent": "h/web-surfer-flash",
   "results": {
     "cancel": {
       "status": "done",
-      "session_id": "492ad077-2c25-445b-b003-71adc22a68c1",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/492ad077-2c25-445b-b003-71adc22a68c1",
+      "session_id": "85e56596-e213-4724-894e-b5dea0a7f614",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/85e56596-e213-4724-894e-b5dea0a7f614",
       "agent_status": "idle",
       "outcome": null,
       "finding": {
@@ -17,35 +17,34 @@
         "channels": [
           "online_self_serve"
         ],
-        "clicks_from_homepage": 5,
+        "not_applicable": false,
+        "refund_available": null,
+        "clicks_from_homepage": 1,
         "requires_login": true,
-        "obstacles": [
-          "Must sign in to the account to access the cancellation page (Manage your membership)"
-        ],
+        "obstacles": [],
         "steps": [
-          "1. Netflix homepage (https://www.netflix.com) \u2192 accepted cookie banner",
-          "2. Scrolled to footer \u2192 found 'How do I cancel?' FAQ item",
-          "3. FAQ stated: 'You can easily cancel your account online in two clicks. There are no cancellation fees'",
-          "4. Clicked 'Help Center' link in footer",
-          "5. Searched 'cancel' \u2192 clicked 'Read Article' on 'How to cancel Netflix'"
+          "Navigated to netflix.com (redirected to fr-en)",
+          "Accepted cookie banner",
+          "Scrolled to footer, clicked 'How do I cancel?' accordion",
+          "Clicked 'Help Center' link in footer",
+          "Searched 'cancel' in Help Center",
+          "Clicked 'How to cancel Netflix' article"
         ],
         "evidence_url": "https://help.netflix.com/en/node/407?q=cancel",
         "key_quote": "\"You can cancel your Netflix account at any time. 1. Go to the Manage your membership page. 2. Tap or click Cancel. 3. Under Cancel, tap or click Finish Cancellation.\"",
-        "summary": "Netflix subscription cancellation is fully online (2 clicks in account settings), no fees, no notice period \u2014 access continues until end of billing period.",
+        "summary": "Netflix cancellation is fully online, takes 2\u20133 clicks in your account, has no fees or notice period, and no retention tricks.",
         "route": "online_self_serve"
       },
-      "score": 77,
+      "score": 95,
       "reasons": [
         "Route: online self serve (base 100)",
-        "5 clicks deep (-10)",
-        "Needs login (-5)",
-        "1 obstacle(s) (-8)"
+        "Needs login (-5)"
       ]
     },
     "returns": {
       "status": "done",
-      "session_id": "1de53244-aaaa-4caf-8e7c-42267d73fe77",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/1de53244-aaaa-4caf-8e7c-42267d73fe77",
+      "session_id": "a880481d-6de4-4c85-8b12-4cca1a51b11d",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/a880481d-6de4-4c85-8b12-4cca1a51b11d",
       "agent_status": "idle",
       "outcome": null,
       "finding": {
@@ -54,105 +53,109 @@
         "channels": [
           "online_self_serve"
         ],
-        "clicks_from_homepage": 3,
+        "not_applicable": false,
+        "refund_available": null,
+        "clicks_from_homepage": 4,
         "requires_login": false,
         "obstacles": [
-          "None \u2014 the policy is clearly stated in the Terms of Use."
+          "None - all information found by reading the Terms of Use page"
         ],
         "steps": [
           "Navigated to netflix.com",
           "Dismissed cookie banner",
-          "Clicked FAQ in footer to reach Help Center",
-          "Clicked 'Netflix Billing and Payment Help'",
-          "Navigated to Netflix Terms of Use page",
-          "Searched for 'refund' in the Terms of Use"
+          "Clicked Help Center link in footer",
+          "Searched Help Center for 'returns and refunds' and 'refund' (no dedicated policy page found)",
+          "Navigated to Terms of Use page via footer link",
+          "Used Ctrl+F to find 'refund' - found in Section 2.6 Cancellation"
         ],
         "evidence_url": "https://help.netflix.com/legal/termsofuse",
-        "key_quote": "Section 2.6 Cancellation: 'You can cancel your Netflix subscription at any time. To cancel, go to the Account page and follow the instructions for cancellation. The cancellation will take effect at the end of the billing period. Payments are non-refundable and we do not provide refunds or credits for any partial subscription periods or unused Netflix content.'",
-        "summary": "Netflix is a digital streaming service \u2014 it has no physical returns, return postage, or restocking fees. Payments are non-refundable; there is no return window. Cancellation is done via the Account page and takes effect at the end of the billing period.",
+        "key_quote": "Section 2.6. Cancellation: 'You can cancel your Netflix subscription at any time. To cancel, go to the \"Account\" page and follow the instructions for cancellation. The cancellation will take effect at the end of the billing period. Payments are non-refundable and we do not provide refunds or credits for any partial subscription periods or unused Netflix content.'",
+        "summary": "Netflix is a streaming service with no physical products, so there are no traditional returns (no return postage, no restocking fees, no product exclusions). Customers can cancel their subscription at any time via their Account page, but payments are non-refundable and no refunds or credits are provided for partial subscription periods or unused content.",
         "route": "online_self_serve"
       },
-      "score": 92,
+      "score": 95,
       "reasons": [
         "Route: online self serve (base 100)",
-        "1 obstacle(s) (-8)"
+        "4 clicks deep (-5)"
       ]
     },
     "human": {
       "status": "done",
-      "session_id": "89f359de-df9e-4897-ae9c-ed63eb54d5a1",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/89f359de-df9e-4897-ae9c-ed63eb54d5a1",
+      "session_id": "178f5b5e-f83c-4311-8094-75c534b80b05",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/178f5b5e-f83c-4311-8094-75c534b80b05",
       "agent_status": "idle",
       "outcome": null,
       "finding": {
         "found": true,
-        "online_possible": false,
+        "online_possible": true,
         "channels": [
           "online_self_serve"
         ],
-        "clicks_from_homepage": 4,
-        "requires_login": true,
+        "not_applicable": false,
+        "refund_available": null,
+        "clicks_from_homepage": 1,
+        "requires_login": false,
         "obstacles": [
-          "No phone number displayed on website - phone support only available through Netflix app",
-          "No email address available on the site",
-          "Live chat connects to a chatbot (Netflix Virtual Agent), not a human",
-          "All contact methods require the Netflix app and account sign-in",
-          "Site routes all contact through self-service help center and app"
+          "No direct phone number displayed - 'Call Us' redirects to 'Call free in app' requiring the Netflix mobile app",
+          "Live chat connects to 'Netflix Virtual Agent' chatbot, not a human",
+          "No email address provided anywhere on the site",
+          "Contact details partially hidden behind app requirement and forced chatbot"
         ],
         "steps": [
           "Navigated to netflix.com",
-          "Accepted cookie banner",
-          "Clicked 'Questions? Contact us.' in footer (help.netflix.com/en/contactus)",
-          "Searched 'contact' in the issue search box",
-          "Clicked 'Call Us' - popup revealed: call only available through Netflix app (no number shown)",
-          "Clicked 'Chat with Us' - opened Netflix Virtual Agent chatbot (not a human)"
+          "Scrolled to footer and clicked 'Questions? Contact us.'",
+          "Arrived at help.netflix.com/en/contactus",
+          "Clicked 'Call Us' - redirected to 'Call free in app' (no phone number shown)",
+          "Clicked 'Chat with Us' - opened 'Netflix Virtual Agent' chatbot"
         ],
         "evidence_url": "https://help.netflix.com/en/contactus",
-        "key_quote": "'Call free in app' (popup when clicking Call Us) | 'Hi, I'm the Netflix Virtual Agent' (chat bot message) | 'Contact us from the Netflix app - To contact us through the app, you'll need to download the app to your device and then sign in to your account.'",
-        "summary": "Netflix does not provide a direct phone number, email address, or human live chat on their website. Phone support is only available through the Netflix app (no number shown), and the website's 'Chat with Us' option connects to an automated chatbot, not a human agent. All contact requires the Netflix app and account sign-in.",
+        "key_quote": "Get in touch: Call Us (Wait time: less than 1 minute) / Chat with Us (Wait time: 2 minutes)",
+        "summary": "Netflix provides no direct phone number, email, or human live chat on its website. The 'Call Us' option requires the Netflix mobile app, and 'Chat with Us' connects to a chatbot. To reach a human, use the Netflix app's call feature or push past the chatbot for a human agent.",
         "route": "online_self_serve"
       },
-      "score": 0,
+      "score": 8,
       "reasons": [
         "Route: online self serve (base 40)",
-        "4 clicks deep (-5)",
-        "Needs login (-15)",
-        "5 obstacle(s) (-32)"
+        "4 obstacle(s) (-32)"
       ]
     },
     "reviews": {
       "status": "done",
-      "session_id": "28636c39-e0d3-4e71-bb66-348e0d1c433c",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/28636c39-e0d3-4e71-bb66-348e0d1c433c",
+      "session_id": "f3257f41-c4cf-491d-8169-0887459f2fef",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/f3257f41-c4cf-491d-8169-0887459f2fef",
       "agent_status": "idle",
       "outcome": null,
       "finding": {
         "source": "Trustpilot",
-        "rating": null,
-        "review_count": null,
+        "rating": 3.8,
+        "review_count": 29201,
         "sampled": 20,
-        "complaints_cancel": 0,
+        "complaints_cancel": 1,
         "complaints_refund": 0,
         "complaints_contact": 0,
-        "quotes": [],
+        "quotes": [
+          "[\"I have a Netflix account but will not be renewing it.\" (Tariq Farooq, 3 stars, about UK pricing)]"
+        ],
         "review_url": "https://uk.trustpilot.com/review/www.netflix.com",
-        "summary": "Of the 20 most recent Netflix reviews on Trustpilot, none complained about cancelling, returns/refunds, or reaching support. Reviews covered pricing concerns, technical issues, content quality, and general positive feedback."
+        "summary": "Of the 20 most recent reviews, 1 complained about not renewing (related to cancelling), 0 about returns/refunds, and 0 about reaching support. Most reviews were positive or neutral; complaints focused on UK pricing and app behaviour."
       },
-      "score": 100,
+      "score": 83,
       "reasons": [
-        "Of 20 recent reviews: 0 cancelling, 0 refunds, 0 support complaints"
+        "Rated 3.8/5",
+        "Of 20 recent reviews: 1 cancelling, 0 refunds, 0 support complaints"
       ]
     }
   },
   "overall": {
-    "score": 70,
+    "score": 75,
     "grade": "B",
     "unverified": [],
     "gaps": [],
+    "provisional": false,
     "previous": {
       "grade": "B",
-      "score": 76,
-      "recorded_at": "2026-11-28 13:08"
+      "score": 70,
+      "recorded_at": "2026-11-28 13:16"
     }
   }
 }

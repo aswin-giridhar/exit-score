@@ -2,14 +2,14 @@
   "domain": "virginmedia.com",
   "name": "Virgin Media",
   "url": "https://virginmedia.com",
-  "recorded_at": "2026-11-28 13:09",
+  "recorded_at": "2026-11-28 13:56",
   "agent": "h/web-surfer-flash",
   "results": {
     "cancel": {
       "status": "done",
-      "session_id": "32beb182-d7ad-48fe-b1a1-3b24d7866044",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/32beb182-d7ad-48fe-b1a1-3b24d7866044",
-      "agent_status": "completed",
+      "session_id": "ef80e3b3-fbdf-44f9-8420-38eae2205427",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/ef80e3b3-fbdf-44f9-8420-38eae2205427",
+      "agent_status": "idle",
       "outcome": null,
       "finding": {
         "found": true,
@@ -19,153 +19,147 @@
           "post",
           "live_chat"
         ],
-        "clicks_from_homepage": 6,
+        "not_applicable": false,
+        "refund_available": null,
+        "clicks_from_homepage": 4,
         "requires_login": false,
         "obstacles": [
-          "No self-service online cancellation portal - must contact via phone, post, or live chat",
-          "No option to cancel online directly through account"
+          "No self-service online cancellation form - must contact via phone, post, or live chat",
+          "Retention offers: page prompts to fix service issues or find a better package before cancelling",
+          "Minimum 24-month contract with early disconnection fees if cancelled early"
         ],
         "steps": [
           "Navigated to virginmedia.com homepage",
-          "Accepted cookies",
-          "Clicked 'Help' in top navigation",
-          "Clicked 'Change or cancel your package' category",
-          "Clicked 'Cancel' button",
-          "Found 'Leaving Virgin Media' page at /help/leaving/",
-          "Clicked 'View contact options' to see contact methods",
-          "Expanded FAQ sections for cancellation fee and contract timing",
-          "Checked 'I'm thinking of cancelling' section for retention offers"
+          "Accepted cookies banner",
+          "Clicked Help in navigation",
+          "Clicked 'Change or cancel your package'",
+          "Clicked 'Broadband, TV and landline'",
+          "Clicked 'Cancel' to reach the Leaving Virgin Media page"
         ],
         "evidence_url": "https://www.virginmedia.com/help/leaving/",
-        "key_quote": "To cancel Virgin Media broadband as well as our other services, use the options below to find the method that works for you. You can cancel by calling 150 (from a Virgin Media home phone) or 0345 454 1111 (from any other phone), writing to Virgin Media, Sunderland, SR4 3AA, or chatting online. You can cancel your agreement at any time by giving 30 days' notice.",
-        "summary": "Customers cannot cancel online - must call 150, write to post, or use live chat. 30 days' notice required. Early disconnection fees may apply if cancelling during minimum contract period. Virgin Media offers retention options (fixing service issues, finding better packages) before allowing cancellation.",
+        "key_quote": "You can cancel your agreement at any time by giving 30 days' notice. If you cancel before your minimum period has finished (after the cooling off period) you may have to pay an early disconnection fee.",
+        "summary": "To cancel Virgin Media, you must contact them via phone (150 from a Virgin Media phone, or 0345 454 1111 from any other phone), post (Virgin Media, Sunderland, SR43 4AA), or online live chat \u2014 there is no self-service online cancellation form. 30 days' notice is required. If within your minimum period (normally 24 months), an early disconnection fee may apply. A 14-day cooling-off period exists for new contracts taken online, by phone, by email, or with a home visit.",
         "route": "live_chat"
       },
-      "score": 34,
+      "score": 36,
       "reasons": [
         "Route: live chat (base 65)",
-        "6 clicks deep (-15)",
-        "2 obstacle(s) (-16)"
+        "4 clicks deep (-5)",
+        "3 obstacle(s) (-24)"
       ]
     },
     "returns": {
       "status": "done",
-      "session_id": "8c63cfa6-0a6c-47d1-a2d0-233d90fc966a",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/8c63cfa6-0a6c-47d1-a2d0-233d90fc966a",
+      "session_id": "8c654c13-30bc-400d-906f-d4be43c24899",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/8c654c13-30bc-400d-906f-d4be43c24899",
       "agent_status": "idle",
       "outcome": null,
       "finding": {
         "found": true,
         "online_possible": true,
         "channels": [
-          "online_self_serve"
+          "online_self_serve",
+          "phone"
         ],
-        "clicks_from_homepage": 4,
+        "not_applicable": false,
+        "refund_available": null,
+        "clicks_from_homepage": 5,
         "requires_login": false,
-        "obstacles": [
-          "None - the policy was found in the Online Shopping Terms & Conditions page under Legal section."
-        ],
+        "obstacles": [],
         "steps": [
-          "Navigated to https://www.virginmedia.com",
-          "Clicked 'Help' in navigation bar",
-          "Clicked 'Billing and payments' category",
-          "Clicked 'Refunds and credits' (this was service disconnection refunds, not product returns)",
-          "Navigated via search to https://www.virginmedia.com/legal/online-shopping for the Online Shopping Terms & Conditions containing the Returns Policy"
+          "Navigated to virginmedia.com",
+          "Accepted cookie banner",
+          "Clicked 'Legal' in footer",
+          "Clicked 'Terms and Conditions - TV, Fibre, Phone' (opened PDF in new tab)",
+          "Searched web for 'virginmedia.com returns and refunds policy'",
+          "Found and read 'Online Shopping Terms & Conditions' page at virginmedia.com/legal/online-shopping"
         ],
         "evidence_url": "https://www.virginmedia.com/legal/online-shopping",
-        "key_quote": "\"Our Returns Policy lets you return your joining pack, phone or mobile broadband data device for a refund, if done so within the first 14 days of receiving your device. To return it 'as new', you should send it back in its original packaging along with proof of purchase.\"",
-        "summary": "Customers have 14 days to return joining packs, phones, or mobile broadband devices for a refund. Virgin Media provides prepaid return packaging for items bought directly from them or online (call 0345 6000 789). Items must be returned in original packaging in 'as new' condition. No restocking fee is mentioned, but charges apply for any airtime/data used. If purchased from a shop, return to that store instead.",
+        "key_quote": "Our Returns Policy lets you return your joining pack, phone or mobile broadband data device for a refund, if done so within the first 14 days of receiving your device. To return it 'as new', you should send it back in its original packaging along with proof of purchase. If you bought it direct from us or through the web give our team a call on 0345 6000 789. We'll send you some prepaid packing to post it back.",
+        "summary": "Virgin Media's returns and refunds policy allows returns within 14 days of receiving a joining pack, phone, or mobile broadband data device. Free prepaid return packaging is provided\u2014customers don't pay return postage. Items must be returned 'as new' in original packaging with proof of purchase. Charges apply for airtime/data used before return. To start a return, call 0345 6000 789 to get prepaid packing, or return to a shop if purchased there.",
         "route": "online_self_serve"
       },
-      "score": 87,
+      "score": 90,
       "reasons": [
         "Route: online self serve (base 100)",
-        "4 clicks deep (-5)",
-        "1 obstacle(s) (-8)"
+        "5 clicks deep (-10)"
       ]
     },
     "human": {
       "status": "done",
-      "session_id": "f0cae37b-05e6-47f8-88e0-0c48f89c29ad",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/f0cae37b-05e6-47f8-88e0-0c48f89c29ad",
-      "agent_status": "idle",
+      "session_id": "4462ef6f-f6fe-48f2-8f48-0672c499f6f4",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/4462ef6f-f6fe-48f2-8f48-0672c499f6f4",
+      "agent_status": "completed",
       "outcome": null,
       "finding": {
         "found": true,
-        "online_possible": true,
+        "online_possible": false,
         "channels": [
           "phone",
-          "online_self_serve"
+          "online_form",
+          "post"
         ],
-        "clicks_from_homepage": 6,
+        "not_applicable": false,
+        "refund_available": null,
+        "clicks_from_homepage": 3,
         "requires_login": false,
         "obstacles": [
-          "Main 'Contact us' page does not display a phone number, live chat with a human, or customer service email \u2014 only help categories and My Virgin Media sign-in links",
-          "The email link (mail.virginmedia.com) is actually the customer's own email service (login page), not a customer service contact",
-          "The 'live chat' option on the main site is a Virtual Assistant chatbot (text-message style), not a human",
-          "Phone number is hidden: only discoverable on the 'How to make a complaint' page, not on the main Contact us page",
-          "Site heavily deflects to self-service help pages (claims 95% of customers find solutions online)"
+          "The Contact Us page (virginmedia.com/support/help/contact-us) does NOT display a phone number, email, or live chat. It deflects to self-service help pages, claiming '95% of customers find solutions using help and support pages,' and pushes the My Virgin Media app.",
+          "No email address is published on the site.",
+          "Live chat is not visible on the Contact Us page; third-party sources suggest it exists but may require My Virgin Media login.",
+          "The phone number is only found on the Consumer Complaints Code of Practice page and the 'Who do I contact' page, not on the main Contact Us page."
         ],
-        "steps": [
-          "Navigated to virginmedia.com",
-          "Accepted cookies",
-          "Clicked 'Help' in navigation",
-          "Clicked 'Contact us' in footer",
-          "Fetched contact-us page source \u2014 no phone number, no human live chat, email link was customer email service",
-          "Searched help page for 'phone number'",
-          "Found 'How to make a complaint' page with phone numbers",
-          "Read phone numbers: 150 (VM landline), 0345 454 1111 (other phones); web chat available 8am-10pm daily"
-        ],
-        "evidence_url": "https://www.virginmedia.com/help/complaints",
-        "key_quote": "Virgin Media customers: Call us on 150 from your Virgin Media landline. Or 0345 454 1111 from any other phone. Our team is available Monday until Friday, 8am until 9pm and Saturday until Sunday, 8am until 6pm. Virgin Mobile customers: Call us on 789 from your Virgin Media landline. Or 0345 600 0789 from any other phone.",
-        "summary": "Fastest way to reach a human: Call 150 from a Virgin Media landline (or 0345 454 1111 from any other phone), available Mon\u2013Fri 8am\u20139pm, Sat\u2013Sun 8am\u20136pm. Web chat with a human team is also available Mon\u2013Sun 8am\u201310pm. The site hides the phone number behind the complaints page and deflects to self-service help pages.",
+        "steps": [],
+        "evidence_url": "https://www.virginmedia.com/legal/consumer-complaint-resolution-code-practice",
+        "key_quote": "Broadband, TV and phone customers: 150 free from your Virgin Media phone or 0345 454 1111 from any other phone line. Mobile customers: 789 free from your Virgin Mobile phone or 0345 600 0789 from any other phone line.",
+        "summary": "Fastest way to reach a human: call 150 (free from a Virgin Media phone) or 0345 454 1111 (from any other phone), 8am\u20139pm Mon\u2013Fri, 8am\u20136pm weekends. No email or live chat is publicly displayed on the Contact Us page; the site heavily deflects to self-service and the My Virgin Media app.",
         "route": "phone"
       },
-      "score": 38,
+      "score": 53,
       "reasons": [
         "Route: phone (base 85)",
-        "6 clicks deep (-15)",
-        "5 obstacle(s) (-32)"
+        "4 obstacle(s) (-32)"
       ]
     },
     "reviews": {
       "status": "done",
-      "session_id": "418b8c77-7d49-411b-8bdf-afea339d93bd",
-      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/418b8c77-7d49-411b-8bdf-afea339d93bd",
+      "session_id": "fed6d81f-5594-414b-a753-fec46bfef469",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/fed6d81f-5594-414b-a753-fec46bfef469",
       "agent_status": "idle",
       "outcome": null,
       "finding": {
-        "source": "Trustpilot (uk.trustpilot.com/review/www.virginmedia.com)",
-        "rating": 2.1,
-        "review_count": 88,
-        "sampled": 20,
-        "complaints_cancel": 4,
-        "complaints_refund": 3,
+        "source": "Trustpilot",
+        "rating": 2.4,
+        "review_count": 109364,
+        "sampled": 19,
+        "complaints_cancel": 3,
+        "complaints_refund": 2,
         "complaints_contact": 5,
         "quotes": [
-          "I have tried to leave their internet subscription for 4 years now, and it is impossible to cancel my contract.",
-          "Absolutely horrendous experience trying to cancel my broadband contract 6 years ago and I swore I would never go back and never have.",
-          "Left and still can't get credit from my account back, have had to call twice to chase my money"
+          "they made it almost impossible to cancel my contract",
+          "Left and still can't get credit from my account back, have had to call twice to chase my money",
+          "phone calls (which are conveniently dropped by their call centre every time you mention cancelling)"
         ],
-        "review_url": "",
-        "summary": "Out of the 20 most recent reviews, 4 complain about cancelling, 3 about refunds/returns, and 5 about reaching support."
+        "review_url": "https://uk.trustpilot.com/review/www.virginmedia.com",
+        "summary": "Virgin Media has a 2.4-star rating with 109,364 reviews; most recent reviews show complaints about cancellation difficulties, refund issues, and problems reaching support."
       },
-      "score": 21,
+      "score": 24,
       "reasons": [
-        "Rated 2.1/5",
-        "Of 20 recent reviews: 4 cancelling, 3 refunds, 5 support complaints"
+        "Rated 2.4/5",
+        "Of 19 recent reviews: 3 cancelling, 2 refunds, 5 support complaints"
       ]
     }
   },
   "overall": {
-    "score": 45,
+    "score": 50,
     "grade": "D",
     "unverified": [],
     "gaps": [],
+    "provisional": false,
     "previous": {
       "grade": "D",
-      "score": 44,
-      "recorded_at": "2026-11-28 13:00"
+      "score": 45,
+      "recorded_at": "2026-11-28 13:09"
     }
   }
 }
