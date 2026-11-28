@@ -5,6 +5,7 @@ Each probe is one H Agents API session on a cloud browser. The agent reports *fa
 """
 from __future__ import annotations
 
+import re
 from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator
@@ -17,6 +18,15 @@ def _none_to_list(v):
     if isinstance(v, str):
         return [v] if v.strip() else []
     return v
+
+
+def _safe_url(v):
+    """Agents read untrusted pages: only keep plain http(s) links (no javascript:, data:, etc.)."""
+    if not isinstance(v, str):
+        return ""
+    v = v.strip()
+    return v if re.match(r"^https?://[^\s\"'<>]+$", v, re.I) else ""
+
 
 Route = Literal[
     "online_self_serve",  # a button/flow the customer can complete themselves
@@ -35,12 +45,18 @@ class ExitFinding(BaseModel):
     """Answer schema for the cancel / returns / human probes."""
 
     found: bool = Field(description="True if you found how a customer does this.")
-    route: Route = Field(
+    online_possible: bool = Field(
         description=(
-            "The EASIEST route that fully completes the task for a customer. Only choose online_self_serve or "
-            "online_form if the task can actually be completed online; if it needs a call, chat or letter, pick "
-            "that. Must agree with your summary."
+            "Yes/no: can a customer FULLY complete this on the website or app by themselves, without phoning, "
+            "chatting with an agent, emailing or writing a letter? Answer false if any of those is required."
         )
+    )
+    channels: List[str] = Field(
+        default_factory=list,
+        description=(
+            "Every channel the site offers for this. Use only: online_self_serve, online_form, live_chat, "
+            "social_media, email, phone, post, in_person."
+        ),
     )
     clicks_from_homepage: int = Field(description="Clicks/pages from the homepage to the page that explains or starts it.")
     requires_login: bool = Field(description="True if the customer must be logged in to do it.")
@@ -50,12 +66,20 @@ class ExitFinding(BaseModel):
     key_quote: str = Field(default="", description="Verbatim sentence from that page stating the policy or route.")
     summary: str = Field(description="One-sentence plain-English verdict for a customer.")
 
-    _lists = field_validator("obstacles", "steps", mode="before")(_none_to_list)
+    _lists = field_validator("obstacles", "steps", "channels", mode="before")(_none_to_list)
 
-    @field_validator("evidence_url", "key_quote", mode="before")
+    @field_validator("key_quote", mode="before")
     @classmethod
     def _none_to_str(cls, v):
         return "" if v is None else v
+
+    @field_validator("channels", mode="after")
+    @classmethod
+    def _known_channels(cls, v):
+        known = set(Route.__args__) - {"not_found"}
+        return [c.strip().lower() for c in v if isinstance(c, str) and c.strip().lower() in known]
+
+    _url = field_validator("evidence_url", mode="before")(lambda v: _safe_url(v))
 
 
 class ReviewFinding(BaseModel):
@@ -74,10 +98,7 @@ class ReviewFinding(BaseModel):
 
     _lists = field_validator("quotes", mode="before")(_none_to_list)
 
-    @field_validator("review_url", mode="before")
-    @classmethod
-    def _none_to_str(cls, v):
-        return "" if v is None else v
+    _url = field_validator("review_url", mode="before")(lambda v: _safe_url(v))
 
 
 GUARDRAILS = (

@@ -77,7 +77,7 @@ class Audit:
         self.lock = threading.Lock()
         self.started = time.time()
         self.done = False
-        self.log = (LOGS / f"{self.domain}-{self.id}.jsonl").open("a", encoding="utf-8")
+        self.log = inside(LOGS, f"{self.domain}-{self.id}.jsonl").open("a", encoding="utf-8")
 
     def emit(self, ev: Dict[str, Any]) -> None:
         ev = {"t": round(time.time() - self.started, 1), **ev}
@@ -96,13 +96,25 @@ class Audit:
 AUDITS: Dict[str, Audit] = {}
 
 
+HOST_RE = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
+
+
+def inside(base: Path, name: str) -> Path:
+    """Resolve base/name and refuse anything that escapes base."""
+    p = (base / name).resolve()
+    if p.parent != base.resolve():
+        raise HTTPException(400, "Bad name")
+    return p
+
+
 def normalise(target: str) -> tuple[str, str, str]:
     target = target.strip()
     if not re.match(r"^https?://", target):
         target = "https://" + target
-    host = urlparse(target).netloc.lower()
+    host = (urlparse(target).hostname or "").rstrip(".").lower()
     domain = host[4:] if host.startswith("www.") else host
-    if not domain or "." not in domain:
+    # The domain becomes a filename (cache/, logs/): allow strict hostnames only.
+    if not HOST_RE.match(domain):
         raise HTTPException(400, "Enter a website, e.g. netflix.com")
     name = domain.split(".")[0].replace("-", " ").title()
     return target, name, domain
@@ -241,7 +253,7 @@ def run_audit(audit: Audit) -> None:
         "overall": summary,
     }
     if any(r.get("status") == "done" for r in audit.results.values()):
-        (CACHE / f"{audit.domain}.json").write_text(json.dumps(record, indent=2, default=str), encoding="utf-8")
+        inside(CACHE, f"{audit.domain}.json").write_text(json.dumps(record, indent=2, default=str), encoding="utf-8")
     audit.log.close()
 
 
@@ -349,7 +361,10 @@ def cached():
 
 @app.get("/api/cached/{domain}")
 def cached_one(domain: str):
-    p = CACHE / f"{re.sub(r'[^a-z0-9.-]', '', domain.lower())}.json"
+    domain = domain.lower()
+    if not HOST_RE.match(domain):
+        raise HTTPException(400, "Bad domain")
+    p = inside(CACHE, f"{domain}.json")
     if not p.exists():
         raise HTTPException(404, "No recorded run for that site")
     return json.loads(p.read_text(encoding="utf-8"))

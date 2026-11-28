@@ -1,0 +1,133 @@
+{
+  "domain": "netflix.com",
+  "name": "Netflix",
+  "url": "https://netflix.com",
+  "recorded_at": "2026-11-28 13:03",
+  "agent": "h/web-surfer-flash",
+  "results": {
+    "cancel": {
+      "status": "done",
+      "session_id": "d4080d81-d38b-46bd-9394-bc62d8e9dae6",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/d4080d81-d38b-46bd-9394-bc62d8e9dae6",
+      "agent_status": "idle",
+      "outcome": null,
+      "finding": {
+        "found": true,
+        "route": "online_self_serve",
+        "clicks_from_homepage": 2,
+        "requires_login": false,
+        "obstacles": [],
+        "steps": [
+          "Netflix homepage: accepted cookies, scrolled to footer, expanded 'How do I cancel?' (online, two clicks, no fees)",
+          "Help Center footer: clicked Help Center",
+          "Searched 'cancel', opened 'How to cancel Netflix' article (Manage membership > Cancel > Finish Cancellation)",
+          "Confirmed no fees, no notice period, online-only, no retention tricks"
+        ],
+        "evidence_url": "https://help.netflix.com/en/node/407",
+        "key_quote": "",
+        "summary": "Netflix cancellation is fully online \u2014 go to Manage your membership, tap Cancel, then Finish Cancellation. No cancellation fees, no notice period (service continues through the billing period), and no retention tricks or phone/chat requirement."
+      },
+      "score": 100,
+      "reasons": [
+        "Route: online self serve (base 100)"
+      ]
+    },
+    "returns": {
+      "status": "done",
+      "session_id": "d3b3516d-fd6d-4f26-b89a-f5c24764de0f",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/d3b3516d-fd6d-4f26-b89a-f5c24764de0f",
+      "agent_status": "idle",
+      "outcome": null,
+      "finding": {
+        "found": true,
+        "route": "online_self_serve",
+        "clicks_from_homepage": 4,
+        "requires_login": false,
+        "obstacles": [
+          "None - found the policy directly on the Netflix Shop Return Policy page."
+        ],
+        "steps": [
+          "Navigated to netflix.com, accepted cookie banner, scrolled to footer",
+          "Clicked 'Help Center' - no direct returns/refunds page found in search",
+          "Clicked 'Netflix Shop' from footer to reach netflix.shop",
+          "On Netflix Shop, scrolled to footer and clicked 'Return Policy' link",
+          "Read the full Return Policy page"
+        ],
+        "evidence_url": "https://www.netflix.shop/en-fr/pages/return-policy",
+        "key_quote": "\"We offer a 30-day money back guarantee on most items purchased from netflix.shop. Merchandise cannot be returned if used, washed or worn.\"",
+        "summary": "Netflix Shop's return policy: 30-day money-back guarantee, prepaid return shipping label provided, no returns if used/washed/worn, returns started via online returns center or customer service."
+      },
+      "score": 87,
+      "reasons": [
+        "Route: online self serve (base 100)",
+        "4 clicks deep (-5)",
+        "1 obstacle(s) (-8)"
+      ]
+    },
+    "human": {
+      "status": "done",
+      "session_id": "7e40eb3d-99a0-47a4-81d1-3903eace59ee",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/7e40eb3d-99a0-47a4-81d1-3903eace59ee",
+      "agent_status": "idle",
+      "outcome": null,
+      "finding": {
+        "found": true,
+        "route": "online_form",
+        "clicks_from_homepage": 2,
+        "requires_login": false,
+        "obstacles": [
+          "No phone number published anywhere on the website or help center",
+          "No email address listed anywhere on the site",
+          "Live chat is a chatbot (Netflix Virtual Agent), not a human - must go through bot first",
+          "Phone contact requires downloading and signing into the Netflix app",
+          "All contact options are hidden behind the chatbot/FAQ system"
+        ],
+        "steps": [
+          "Navigated to netflix.com, dismissed cookie banner, scrolled to footer",
+          "Clicked 'Contact Us' link in footer (1 click from homepage)",
+          "On help.netflix.com/en/contactus, searched 'contact a human' to reveal contact options",
+          "Clicked 'Call Us' - revealed it only works through the Netflix app, no direct phone number",
+          "Clicked 'Chat with Us' - opened Netflix Virtual Agent chatbot, no direct human access",
+          "Clicked 'Contact us from the Netflix app' - confirmed phone contact requires the app, no number published"
+        ],
+        "evidence_url": "https://help.netflix.com/en/contactus",
+        "key_quote": "\"Call free in app\" / \"Calling from the Netflix app when connected to a Wi-Fi or cellular data network is free, with no long-distance costs.\"",
+        "summary": "Netflix does NOT publish a direct phone number, email address, or human live-chat on their website. Contact is only available through the Netflix app (phone calls, no number listed) or an online chat that starts with a virtual agent bot."
+      },
+      "score": 23,
+      "reasons": [
+        "Route: online form (base 55)",
+        "5 obstacle(s) (-32)"
+      ]
+    },
+    "reviews": {
+      "status": "done",
+      "session_id": "5bbf8da3-f8b8-44a5-800f-899a68fcc770",
+      "agent_view_url": "https://platform.hcompany.ai/agents/sessions/5bbf8da3-f8b8-44a5-800f-899a68fcc770",
+      "agent_status": "idle",
+      "outcome": null,
+      "finding": {
+        "source": "Trustpilot",
+        "rating": null,
+        "review_count": null,
+        "sampled": 20,
+        "complaints_cancel": 0,
+        "complaints_refund": 0,
+        "complaints_contact": 0,
+        "quotes": [],
+        "review_url": "",
+        "summary": "Read the 20 most recent reviews on Netflix's Trustpilot page. None of the 20 reviews complained about cancelling, returns/refunds, or reaching support. The complaints were about pricing and features instead."
+      },
+      "score": 100,
+      "reasons": [
+        "Of 20 recent reviews: 0 cancelling, 0 refunds, 0 support complaints"
+      ]
+    }
+  },
+  "overall": {
+    "score": 81,
+    "grade": "B",
+    "unverified": [],
+    "gaps": []
+  }
+}

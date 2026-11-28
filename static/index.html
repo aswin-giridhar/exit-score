@@ -117,6 +117,7 @@ const $ = s => document.querySelector(s);
 let current = null; // {id,name,results}
 
 function unq(s){return String(s??"").trim().replace(/^["'“‘]+|["'”’]+$/g,"")}
+function safeUrl(u){try{const x=new URL(u);return (x.protocol==="https:"||x.protocol==="http:")?x.href:""}catch(e){return ""}}
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 async function loadChips(){
@@ -175,7 +176,7 @@ function handle(ev){
   if(ev.type==="status") setStatus(k, ev.status);
   else if(ev.type==="shot"){ const src = ev.src.startsWith("http") ? "/api/shot?u="+encodeURIComponent(ev.src) : ev.src; $("#sc-"+k).innerHTML=`<img src="${esc(src)}" alt=""><span class="step">step ${ev.step}</span>`; }
   else if(ev.type==="log") addLine(k, ev.line, ev.user);
-  else if(ev.type==="agent_view"||ev.type==="live"){ $("#lv-"+k).innerHTML=`<a href="${esc(ev.url)}" target="_blank" rel="noopener">↗ watch live</a>`; }
+  else if((ev.type==="agent_view"||ev.type==="live") && safeUrl(ev.url)){ $("#lv-"+k).innerHTML=`<a href="${esc(safeUrl(ev.url))}" target="_blank" rel="noopener">↗ watch live</a>`; }
   else if(ev.type==="result"){ current.results[k]=ev.result; setStatus(k, ev.result.status); if(ev.result.error) addLine(k, "⚠ "+ev.result.error); else if(ev.result.finding) addLine(k,"✓ "+ev.result.finding.summary); }
   else if(ev.type==="overall"){ renderLabel(current.name, current.results, ev.overall); loadChips(); }
 }
@@ -189,10 +190,10 @@ function row(k, r){
       facts = `<div class="sum">${esc(f.summary)}</div>
         <div class="meta">${esc(f.source)} · ${f.rating??"?"}/5 · read ${f.sampled} · cancel ${f.complaints_cancel} · refund ${f.complaints_refund} · contact ${f.complaints_contact}</div>
         ${(f.quotes||[]).slice(0,2).map(q=>`<q>${esc(unq(q))}</q>`).join("")}
-        ${f.review_url?`<div class="meta"><a href="${esc(f.review_url)}" target="_blank">source ↗</a></div>`:""}`;
+        ${safeUrl(f.review_url)?`<div class="meta"><a href="${esc(safeUrl(f.review_url))}" target="_blank" rel="noopener">source ↗</a></div>`:""}`;
     } else {
       facts = `<div class="sum">${esc(f.summary)}</div>
-        <div class="meta">${esc((f.route||"").replace(/_/g," "))} · ${f.clicks_from_homepage} clicks · ${f.requires_login?"login required":"no login"} ${f.evidence_url?`· <a href="${esc(f.evidence_url)}" target="_blank">evidence ↗</a>`:""}</div>
+        <div class="meta">${esc((f.route||"").replace(/_/g," "))} · ${f.clicks_from_homepage} clicks · ${f.requires_login?"login required":"no login"} ${safeUrl(f.evidence_url)?`· <a href="${esc(safeUrl(f.evidence_url))}" target="_blank" rel="noopener">evidence ↗</a>`:""}</div>
         ${f.key_quote?`<q>${esc(unq(f.key_quote))}</q>`:""}
         ${(f.obstacles||[]).length?`<div class="obs">${f.obstacles.map(o=>`<span>${esc(o)}</span>`).join("")}</div>`:""}`;
     }

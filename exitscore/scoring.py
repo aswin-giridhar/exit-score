@@ -47,14 +47,40 @@ ROUTE_BASE_HUMAN = {
 }
 
 
+ONLINE = {"online_self_serve", "online_form"}
+
+
+def effective_route(probe: str, f: Dict[str, Any]) -> str:
+    """Derive the route in code from the agent's yes/no answer + channel list.
+
+    Asking the agent for one categorical label produced answers that contradicted its own summary
+    (two runs in a row), so the label is no longer the agent's call.
+    """
+    if not f.get("found"):
+        return "not_found"
+    channels = [c for c in (f.get("channels") or []) if c in ROUTE_BASE]
+    if "online_possible" not in f:  # recorded runs from before this schema
+        return f.get("route") or "not_found"
+    table = ROUTE_BASE_HUMAN if probe == "human" else ROUTE_BASE
+    if probe != "human":
+        if f.get("online_possible"):
+            return "online_form" if channels == ["online_form"] else "online_self_serve"
+        channels = [c for c in channels if c not in ONLINE]  # the agent said it can't be done online
+    if not channels:
+        return "not_found" if probe == "human" or not f.get("found") else "email"
+    return max(channels, key=lambda c: table.get(c, 0))
+
+
 def score_exit(probe: str, f: Dict[str, Any]) -> Tuple[int, List[str]]:
     """Score a cancel/returns/human finding 0-100, with reasons."""
     reasons: List[str] = []
-    if not f.get("found") or f.get("route") == "not_found":
+    route = effective_route(probe, f)
+    f["route"] = route  # shown in the UI; derived, not claimed
+    if route == "not_found":
         return 0, ["Agent could not find any route"]
     table = ROUTE_BASE_HUMAN if probe == "human" else ROUTE_BASE
-    score = table.get(f.get("route", "not_found"), 0)
-    reasons.append(f"Route: {f.get('route', '?').replace('_', ' ')} (base {score})")
+    score = table.get(route, 0)
+    reasons.append(f"Route: {route.replace('_', ' ')} (base {score})")
 
     clicks = int(f.get("clicks_from_homepage") or 0)
     extra = max(0, clicks - FREE_CLICKS)
