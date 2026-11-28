@@ -98,6 +98,13 @@ AUDITS: Dict[str, Audit] = {}
 
 
 HOST_RE = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
+# Company names reach agent prompts (and persistent schedules): plain names only.
+NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .&'-]{0,39}")
+
+
+def safe_name(given: Optional[str], derived: str) -> str:
+    given = (given or "").strip()
+    return given if NAME_RE.fullmatch(given) else derived
 
 
 def inside(base: Path, name: str) -> Path:
@@ -293,7 +300,7 @@ def index():
 def start_audit(body: AuditIn):
     url, name, domain = normalise(body.target)
     client()  # fail fast if no key
-    audit = Audit(url, (body.name or name).strip(), domain)
+    audit = Audit(url, safe_name(body.name, name), domain)
     AUDITS[audit.id] = audit
     threading.Thread(target=run_audit, args=(audit,), daemon=True).start()
     return {"id": audit.id, "name": audit.name, "domain": domain, "probes": {k: v["title"] for k, v in PROBES.items()}}
@@ -321,7 +328,7 @@ def _schedule_dict(s: Any) -> Dict[str, Any]:
 @app.post("/api/watch")
 def watch(body: WatchIn):
     url, name, domain = normalise(body.target)
-    name = (body.name or name).strip()
+    name = safe_name(body.name, name)
     from hai_agents.types.cron_timing import CronTiming
     from hai_agents.types.session_request import SessionRequest
 
